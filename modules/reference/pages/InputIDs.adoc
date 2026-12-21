@@ -57,7 +57,7 @@ GA_PlayerJump_C GA_Traverse
 |5
 a|
 [%hardbreaks]
-  GA_PlayerTarget_C
+GA_PlayerTarget_C
 SBZARGESTargetAbility
 SBZSawTargetAbility
 |ADS (Aim down sights)
@@ -163,16 +163,52 @@ GA_Saw_FireSawAbility
 |phone activation (Requires Press+Release)
 
 |38
-|SBZEquipConsumableAbility | GA_UseConsumable_C
-|
-
+a|
+[%hardbreaks]
+SBZEquipConsumableAbility
+GA_UseConsumable_C
+|N/A
 |===
-[cols="~,~,~"]
 
+
+
+== Certain Abilities aren't bounded to any player-input:
+
+
+[cols="1,1,1"]
 |===
-Certain Abilities aren't bounded to any player-input:
-GA_Downed_C,GA_BleedOut,GA_Equip_C,GA_Shout_C,GA_Carry_C
-,GA_Land_C,GA_Tased_C,SBZCuffedAbility,SBZEquipAutoAbility,GA_MaskOnAction_C)
-GA_MiniGame_C,GA_Tased_Gently_C,GA_Tased_Uncontrolled_C ,SBZKillHumanShieldAbility,SBZSubduedAbility,GA_Tackle_C,SBZToolUnequippedAbility,GA_CuttingTool_C ,SBZExitPhoneAbility ,SBZPlayerRunExitAbility,SBZCanUIActivatePhoneAbility,GA_AnimatedInteraction_C,GA_EquippableInspect_C,GA_HackDrone_C ,GA_PlayerWeaponTanking_C,GA_PlayerWeaponWallReaction_C,GA_PlayerThrowBagAnimation_C,GA_PlayerEmote_C,SBZSkillHET5AOEDamageAbility,SBZTickOverskillOperatorAbility,GA_PlayerEndCycleReload_C (Serves as pump-action for pumps and
-SBZPlayerEndCycleDualWieldWeaponAbility,SBZPlayerLeftCycleDualWieldWeaponAbility
+3+|GA_Downed_C
+3+|GA_PlayerEmote_C
+3+|GA_PlayerThrowBagAnimation
+3+|GA_PlayerWeaponWallReaction
+3+|GA_PlayerWeaponTanking
+3+|GA_HackDrone
+3+|GA_EquippableInspect
+3+|GA_AnimatedInteraction
+3+|SBZCanUIActivatePhoneAbility
+3+|SBZPlayerRunExitAbility
+3+|SBZExitPhoneAbility 
+3+|GA_CuttingTool
+3+|SBZToolUnequippedAbility
+3+|GA_Tackle
+3+|SBZSubduedAbility
+3+|SBZKillHumanShieldAbility
+3+|GA_Tased_Uncontrolled
+3+|GA_MiniGame
+3+|GA_Tased_Gently
+3+|GA_MaskOnAction
+3+|SBZEquipAutoAbility
+3+|SBZCuffedAbility
+3+|GA_Tased
+3+|GA_Land
+3+|GA_Carry
+3+|GA_Shout
+3+|GA_BleedOut
+3+|SBZSkillHET5AOEDamageAbility
+3+|SBZTickOverskillOperatorAbility
+3+|GA_PlayerEndCycleReload_C
+3+|SBZPlayerLeftCycleDualWieldWeaponAbility
+3+|SBZPlayerEndCycleDualWieldWeaponAbility
+3+|GA_Equip
+|===
 
