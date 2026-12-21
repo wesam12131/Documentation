@@ -9,7 +9,7 @@ InputIDs are numerical Identifers linked to GameplayAbilities. Keybinds use it t
 To activate those Gameplay Abilities, You can utilize the functions **PressInputID** and  **ReleaseInputID** within the SBZPlayerAbilitySystemComponent (Named AbilitySystem under the Pawn)
 
 
-It is good practice to call **ReleaseInputID** after you call **PressInputID** if the ability does not have a different sequence On **PressInputID* * + **ReleaseInputID**. However, it is not always required for **PressInputID**-only abilities
+It is good practice to call **ReleaseInputID** after you call **PressInputID** if the ability does not have a different sequence On **PressInputID** + **ReleaseInputID**. However, it is not always required for **PressInputID**-only abilities
 There's multiple types of activating them, and sometimes
 
 ====
