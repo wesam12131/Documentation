@@ -1,3 +1,7 @@
+
+
+
+
 = InputIDs list and their functionality
 
 List of all the inputIDs and their functionality
@@ -8,38 +12,31 @@ InputIDs are numerical Identifers linked to GameplayAbilities. Keybinds use it t
 
 To activate those Gameplay Abilities, You can utilize the functions **PressInputID** and  **ReleaseInputID** within the SBZPlayerAbilitySystemComponent (Named AbilitySystem under the Pawn)
 
+Gameplay Abilities differ in how they function, some only need a PressInputID, some need PressInputID + ReleaseInputID, some treat PressinputID and ReleaseInputID as held/unheld
 
-It is good practice to call **ReleaseInputID** after you call **PressInputID** if the ability does not have a different sequence On **PressInputID** + **ReleaseInputID**. However, it is not always required for **PressInputID**-only abilities
-There's multiple types of activating them, and sometimes
+They can also require other abilities to be active before running (EX: GA_Slide requires GA_Run to be active)
 
+It is good practice to call **ReleaseInputID** after you call **PressInputID** if the ability does not have a different sequence On **PressInputID** + **ReleaseInputID**. However, it is not always required for abilities that only use **PressInputID**
+
+
+When dealing with multiple potential gameplay abilities,, you can utilize the base class that is inherited by all of those abilities to detect which ones to use.
 ====
-
 [WARNING]
 =====
+Some Activation Sequences can change depending on user settings! (Hold to Aim, Hold to, Hold to
 
-.Flow of Gameplay Abilities and InputIDs
-[%collapsible]
 ====
-Some Gameplay Abilities seek a release before execution so you'd have to call both **PressInputID** then **ReleaseInputID** (Ex: GA_Phone)
 
-Some Gameplay abilities execute once with **PressInputID** (SOME GAMEPLAY ABILITIES REQUIRE
 
-Some Gameplay Abilities consider **PressInputID** + **ReleaseInputID** as a *Press* action, and a **PressInputID** only  as a *Hold* action (Ex: GA_Interact)
-
-Some Gameplay Abilities may ne
-
-Some Gameplay Abilities  may require  other certain abilities/actions to be already being performed prior (EX: GA_Slide requires GA_Run to be active)
-====
 Activation sequences are listed in the table below.
 
-In the case of multiple **similar/potential** abilities, you can utilize the base class that is inherited by all of those abilities to detect which ones to use.
-=====
+
 
 
 == List of IDs
 
 
-[cols="8%,42%,10%,40%"]
+[cols="8%,32%,10%,50%"]
 |===
 |Input ID |Assosciated Gameplay Ability (s) |Notes |Activation Sequence
 
@@ -47,28 +44,29 @@ In the case of multiple **similar/potential** abilities, you can utilize the bas
 |GA_PlayerJump_C +
 GA_Traverse
 |
-| PressInputID
+| `PressInputID`
 
 
 |2
 |GA_Slide
 |Needs to be sprinting to be activated
-| PressInputID
+| `PressInputID`
 
 
 
 |3
 |GA_Crouch
 |Crouch/Uncrouch
-| PressInputID to Crouch/Uncrouch
+|
+`PressInputID`
 
 
 
 |4
 |GA_Run_C
 |Sprint
-|PressInputID = Run +
-ReleaseInput ID = Stop
+|`PressInputID = Run` +
+`ReleaseInputID = Stop`
 
 
 |5
@@ -76,12 +74,12 @@ ReleaseInput ID = Stop
 SBZARGESTargetAbility +
 SBZSawTargetAbility 
 |ADS (Aim down sights)
-|Hold To Target on:
-PressInputID + Release  = ADS +
-PressInputID + Release again = UN-ADS +
+|Hold To Target on: (Toggle)
+`PressInputID + Release  = ADS/UN-ADS` +
+{empty} +
 Hold to Target off: +
-PressInputID = ADS +
-Release  = UN-ADS
+`PressInputID = ADS` +
+`Release  = UN-ADS`
 
 
 |6
@@ -90,29 +88,35 @@ SBZPlayerFireDualWieldWeaponAbility +
 GA_FireM606_C +
 GA_FireProjectile_C (M135 ARGES)
 |Fire weapon
-| Auto/Burst weapons: Press = Hold Trigger, Press+Release = Fire once  +
-Semi: Press = Fire once
+
+|Auto/Burst: +
+`PressInputID = Continous Firing`
+`PressInputID +  ReleaseInputID = Fire Once`
+
+Semi: +
+`PressInputID` = Fire once
+
 
 |7
 |GA_EquipPrimaryWeapon
 |Swap to Primary
-|Press
+|`PressInputID`
 
 |8
 |GA_EquipSecondaryWeapon
 |Swap to Secondary
-| Press
+| `PressInputID`
 
 |9
 |GA_Interact_C
 |Interact 
-| PressInputID = Hold Interaction + 
-PressInputID + ReleaseInputID = Press Interaction
+|`PressInputID = Hold Interaction` + 
+`PressInputID + ReleaseInputID = Press Interaction`
 
 |10
 |GA_Reload_C
 |Reload
-|Press+Release
+|`PressInputID + ReleaseInputID`
 
 |11
 |GA_RequestOverkillWeapon +
@@ -120,16 +124,16 @@ GA_Request_ThePunch +
 GA_Request_Overskill_Operator +
 GA_RequestOverkillWeaponSaw_C + 
 |Call OVK Weapon
-| Press + release
+| `PressInputID + ReleaseInputID`
 |12
 |GA_EquipNextWeapon
 |Swap Weapon Cycle
-| PressInputID
+| `PressInputID`
 
 |13
 |GA_EquipPreviousWeapon
 |Swap weapon cycle
-| PressInputID
+| `PressInputID`
 
 |14
 |GA_ThrowItem
@@ -157,7 +161,7 @@ Release = let go
 |19
 |GA_EquipPlacable
 |Pull out Deployable
-| PressInputIDInputID + hold = Equip and throw
+| `PressInputID + hold = Equip and throw
 
 |20
 |SBZEquipNextGadgetAbility
@@ -167,18 +171,18 @@ Release = let go
 |22
 |GA_PlaceMicroCamera , GA_PlaceECMJammer , GA_PlaceMicroCamera , GA_PlaceableTripMine , GA_PlaceItem , GA_Place_TripperLaser , GA_PlaceableSensorTool 
 |Pulls out gadget
-| PressInputIDInputID = pulls out gadget +
-PressInputIDInputID + ReleaseInputID = pulls out and throws gadget
+| `PressInputID = pulls out gadget` +
+`PressInputID + ReleaseInputID = pulls out and throws gadget`
 
 |25
 |GA_HumanShieldShove
 |
-| PressInputID = Shove 
+|`PressInputID`
 
 |27
 |GA_Phone_C
 |phone activation
-| PressInputID + ReleaseInputID
+|`PressInputID + ReleaseInputID`
 
 |38
 |SBZEquipConsumableAbility +
