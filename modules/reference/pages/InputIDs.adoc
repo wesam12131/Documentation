@@ -2,9 +2,9 @@
 
 
 
--> InputIDs list and their functionality
+-> InputIDs list
 
-List of all the inputIDs and their functionality
+List of all the inputIDs,their linked Gameplay Abilities, and their Activation Sequences
 
 [NOTE]
 ->->->->
