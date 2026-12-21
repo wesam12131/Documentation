@@ -35,7 +35,7 @@ In the case of multiple **potential** abilities per input/per base ability, Util
 |Input ID |Assosciated Gameplay Ability (s) |Notes
 
 |1
-GA_PlayerJump_C +
+|GA_PlayerJump_C +
 GA_Traverse
 |
 
