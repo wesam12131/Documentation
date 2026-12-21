@@ -23,7 +23,7 @@ Some Gameplay Abilities consider PressInputID + ReleaseInputID as a *Hold* actio
 
 Some Gameplay Abilities  may require  other certain abilities/actions to be already being performed prior (EX: GA_Slide requires GA_Run to be active)
 
-In the case of multiple **potential** abilities per input/per base ability, Utilize the base class that is inherited by all of those abilities
+In the case of multiple **similar/potential** abilities, you can utilize the base class that is inherited by all of those abilities to detect which ones to use.
 ====
 
 
