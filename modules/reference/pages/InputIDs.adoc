@@ -4,9 +4,11 @@ List of all the inputIDs and their functionality
 
 [NOTE]
 ====
-InputIDs are numerical Identifers for keybinds linked to GameplayAbilities
+InputIDs are numerical Identifers linked to GameplayAbilities. Keybinds use it to activate the abilities
 
-BASE ability: Base class ability for a group of abilities that share a somewhat similar functionality amongst themselves
+To activate those Gameplay Abilities, you can utilize the functions **PressInputID** and  **ReleaseInputID** that are under the AbilitySystemComponent found under the pawn, called "AbilitySystem"
+
+
 
 
 ====
@@ -15,159 +17,159 @@ BASE ability: Base class ability for a group of abilities that share a somewhat 
 ====
 Some Gameplay Abilities seek a release before execution so you'd have to call both PressInputID then ReleaseInputID (Ex: GA_Phone)
 
-Some other gameply abilities execute once with PressInputID
+Some Gameplay abilities execute once with PressInputID
 
 Some Gameplay Abilities consider PressInputID + ReleaseInputID as a *Hold* action, and a PressInputID only  as a *Press* action (Ex: GA_Interact)
 
-Some Gameplay Abilities  may require  other certain abilities/actions to be already being performed prior (EX: GA_Slide requiring sprinting beforehand)
+Some Gameplay Abilities  may require  other certain abilities/actions to be already being performed prior (EX: GA_Slide requires GA_Run to be active)
 
-In the case of multiple **potential** abilities per input/per base ability, Utilize the BASE ability and ensure it belongs to the pawn (Get outer of Ability --> Compare PawnPrivate == Pawn)
+In the case of multiple **potential** abilities per input/per base ability, Utilize the base class that is inherited by all of those abilities
 ====
 
 
 == List of IDs
 
 
-[cols="1,1,1,1"]
+[cols="~,~,~"]
 |===
-|Input ID |Assosciated Gameplay Ability (s) |Base Class |Notes
+|Input ID |Assosciated Gameplay Ability (s) |Notes
 
 |1
-|GA_PlayerJump_C , GA_Traverse
-|SBZPlayerJumpAbility 
-|_
+a|
+[%hardbreaks]
+GA_PlayerJump_C GA_Traverse
+|
 
 
 |2
 |GA_Slide
-|SBZPlayerSlideAbility
 |Needs to be sprinting to be activated
 
 
 |3
 |GA_Crouch
-|SBZPlayerCrouchAbility
 |Crouch/Uncrouch
 
 |4
 |GA_Run_C
 |Sprint
-|SBZPlayerRunAbility
 
 |5
-|GA_PlayerTarget_C, SBZARGESTargetAbility
-|SBZEquippableTargetAbility
-|ADS (Aim down sights) 
+a|
+[%hardbreaks]
+  GA_PlayerTarget_C
+SBZARGESTargetAbility
+SBZSawTargetAbility
+|ADS (Aim down sights)
 
 
 |6
-|GA_Fire_C , SBZPlayerFireDualWieldWeaponAbility , GA_FireM606_C  , GA_FireProjectile_C
-|SBZPlayerFireRangedWeaponAbility
+a|
+[%hardbreaks]
+GA_Fire_C
+SBZPlayerFireDualWieldWeaponAbility
+GA_FireM606_C
+GA_FireProjectile_C (M135 ARGES)
+
 |Fire weapon
 
 |7
 |GA_EquipPrimaryWeapon
-|SBZEquipSpecificAbility
 |Swap to Primary
 
 |8
 |GA_EquipSecondaryWeapon
-|SBZEquipSpecificAbility
 |Swap to Secondary
 
 |9
 |GA_Interact_C
-|Bag
 |Interact 
 
 |10
 |GA_Reload_C
-|SBZPlayerReloadRangedAbility
 |Reload
 
 |11
-|GA_RequestOverkillWeapon , GA_Request_ThePunch , GA_Request_Overskill_Operator
-|SBZRequestOverkillBaseAbility
+a|
+[%hardbreaks]
+GA_RequestOverkillWeapon
+GA_Request_ThePunch
+GA_Request_Overskill_Operator 
+GA_RequestOverkillWeaponSaw_C 
 |Call OVK Weapon
 
 |12
 |GA_EquipNextWeapon
-|Bag
 |Swap Weapon Cycle
 
 |13
 |GA_EquipPreviousWeapon
-|SBZEquipNextAbility
 |Swap weapon cycle
 
 |14
 |GA_ThrowItem
-|SBZThrowItemAbility
 |_
 
 |15
 |GA_ThrowCarry
-|SBZThrowCarryAbility
 |Throw bag
 
 |16
 |Unknown
-|Bag
-|_
+|Unknown
+
 
 |17
-|GA_Melee
-|SBZPlayerMeleeAbility
+a|
+[%hardbreaks]
+GA_Melee
+GA_Saw_FireSawAbility
 |Melee
 
 |18
 |GA_MaskOnInput
-|SBZMaskOnInputAbility
-|Mask on
+|activated while the player is holding the mask on keybind
 
 |19
 |GA_EquipPlacableAbility
-|SBZEquipPlaceableAbility 
 |Pull out Deployable
 
 |20
-|SBZEquipNextGadgetAbility
 |SBZEquipNextGadgetAbility
 |_
 
 |21
 |SBZPlayerViewTargetAbility
-|SBZPlayerViewTargetAbility
-|_
+|Aim
 
 |22
-| GA_PlaceMicroCamera, GA_PlaceECMJammer , GA_PlaceMicroCamera , GA_PlaceableTripMine , GA_PlaceItem , GA_Place_TripperLaser , GA_PlaceableSensorTool 
-|SBZPlaceToolAbility
-|Pull out gadget
+| GA_PlaceMicroCamera , GA_PlaceECMJammer , GA_PlaceMicroCamera , GA_PlaceableTripMine , GA_PlaceItem , GA_Place_TripperLaser , GA_PlaceableSensorTool 
+|Pulls out gadget
 
 |23
 |GA_HumanShieldShove
-|SBZShoveHumanShieldAbility
 |
 
 |24
 |GA_EquipPlaceable
-|SBZEquipPlaceableAbility
-|_
+|
 
+|25
+|GA_HumanShieldShove
+|
 
 |27
-| GA_Phone_C
-|_
+|GA_Phone_C
 |phone activation (Requires Press+Release)
 
 |38
-|SBZEquipConsumableAbility
-|_
-|_
+|SBZEquipConsumableAbility | GA_UseConsumable_C
+|
 
 |===
+[cols="~,~,~"]
 
+|===
 Certain Abilities aren't bounded to any player-input:
 GA_Downed_C,GA_BleedOut,GA_Equip_C,GA_Shout_C,GA_Carry_C
 ,GA_Land_C,GA_Tased_C,SBZCuffedAbility,SBZEquipAutoAbility,GA_MaskOnAction_C)
