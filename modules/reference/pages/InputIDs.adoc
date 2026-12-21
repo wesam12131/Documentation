@@ -180,6 +180,7 @@ PressInputIDInputID + ReleaseInputID = pulls out and throws gadget
 |SBZEquipConsumableAbility +
 GA_UseConsumable_C 
 |
+|
 
 |===
 
