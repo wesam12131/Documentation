@@ -15,7 +15,7 @@ There's multiple types of activating them, and sometimes
 ====
 
 [WARNING]
-====
+=====
 
 .Flow of Gameplay Abilities and InputIDs
 [%collapsible]
@@ -33,7 +33,7 @@ Some Gameplay Abilities  may require  other certain abilities/actions to be alre
 Activation sequences are listed in the table below.
 
 In the case of multiple **similar/potential** abilities, you can utilize the base class that is inherited by all of those abilities to detect which ones to use.
-====
+=====
 
 
 == List of IDs
@@ -102,11 +102,13 @@ Semi: Press = Fire once
 |GA_EquipSecondaryWeapon
 |Swap to Secondary
 | Press
+
 |9
 |GA_Interact_C
 |Interact 
 | PressInputID = Hold Interaction + 
 PressInputID + ReleaseInputID = Press Interaction
+
 |10
 |GA_Reload_C
 |Reload
@@ -151,6 +153,7 @@ GA_Saw_FireSawAbility
 |activated while the player is holding the mask on keybind
 |PressInputID = hold + 
 Release = let go
+
 |19
 |GA_EquipPlacable
 |Pull out Deployable
@@ -180,8 +183,8 @@ PressInputIDInputID + ReleaseInputID = pulls out and throws gadget
 |38
 |SBZEquipConsumableAbility +
 GA_UseConsumable_C 
-|
-|
+|-
+|-
 
 |===
 
