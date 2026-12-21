@@ -2,7 +2,7 @@
 
 
 
--> InputIDs list
+= InputIDs list
 
 List of all the inputIDs,their linked Gameplay Abilities, and their Activation Sequences
 
@@ -33,39 +33,38 @@ Activation sequences are listed in the table below.
 
 
 
-->-> List of IDs
+== List of IDs
 
 
 [cols="8%,25%,10%,57%"]
 |===
-|Input ID |Assosciated Gameplay Ability (s) |Notes |Activation Sequence
+| Input ID | Assosciated Gameplay Ability (s) | Notes | Activation Sequence
 
 |1
 |GA_PlayerJump_C +
 GA_Traverse
 |
-| `PressInputID`
+|`PressInputID`
 
 
 |2
 |GA_Slide
 |Needs to be sprinting to be activated
-| `PressInputID`
+|`PressInputID`
 
 
 
 |3
 |GA_Crouch
 |Crouch/Uncrouch
-|
-`PressInputID`
+|`PressInputID`
 
 
 
 |4
 |GA_Run_C
 |Sprint
-|`PressInputID` -> b
+|`PressInputID` -> b +
 `ReleaseInputID` -> a`
 
 
