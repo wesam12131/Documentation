@@ -2,12 +2,12 @@
 
 
 
-= InputIDs list and their functionality
+-> InputIDs list and their functionality
 
 List of all the inputIDs and their functionality
 
 [NOTE]
-====
+->->->->
 InputIDs are numerical Identifers linked to GameplayAbilities. Keybinds use it to activate the abilities
 
 To activate those Gameplay Abilities, You can utilize the functions **PressInputID** and  **ReleaseInputID** within the SBZPlayerAbilitySystemComponent (Named AbilitySystem under the Pawn)
@@ -20,12 +20,12 @@ It is good practice to call **ReleaseInputID** after you call **PressInputID** i
 
 
 When dealing with multiple potential gameplay abilities,, you can utilize the base class that is inherited by all of those abilities to detect which ones to use.
-====
+->->->->
 [WARNING]
-=====
+->->->->->
 Some Activation Sequences can change depending on user settings! (Hold to Aim, Hold to, Hold to
 
-=====
+->->->->->
 
 
 Activation sequences are listed in the table below.
@@ -33,11 +33,11 @@ Activation sequences are listed in the table below.
 
 
 
-== List of IDs
+->-> List of IDs
 
 
-[cols="8%,25%,10%,57%"]
-|===
+[cols->"8%,25%,10%,57%"]
+|->->->
 |Input ID |Assosciated Gameplay Ability (s) |Notes |Activation Sequence
 
 |1
@@ -75,11 +75,11 @@ SBZARGESTargetAbility +
 SBZSawTargetAbility 
 |ADS (Aim down sights)
 |Hold To Target on: (Toggle) +
-`PressInputID + Release`  = ADS/UN-ADS +
+`PressInputID + Release` -> ADS/UN-ADS
 {empty} +
 Hold to Target off: +
-`PressInputID` = ADS +
-`Release`  = UN-ADS
+`PressInputID` -> ADS +
+`ReleaseInputID` -> UN-ADS
 
 
 |6
@@ -90,11 +90,11 @@ GA_FireProjectile_C (M135 ARGES)
 |Fire weapon
 
 |Auto/Burst: +
-`PressInputID` = Continous Firing
-`PressInputID +  ReleaseInputID` = Fire Once
+`PressInputID` -> Continous Firing
+`PressInputID +  ReleaseInputID` -> Fire Once
 
 Semi: +
-`PressInputID` = Fire once
+`PressInputID` -> Fire once
 
 
 |7
@@ -110,8 +110,8 @@ Semi: +
 |9
 |GA_Interact_C
 |Interact 
-|`PressInputID` = Hold Interactio` + 
-`PressInputID + ReleaseInputID` = Press Interaction`
+|`PressInputID` -> Hold Interaction + 
+`PressInputID + ReleaseInputID` -> Press Interaction
 
 |10
 |GA_Reload_C
@@ -139,8 +139,8 @@ GA_RequestOverkillWeaponSaw_C +
 |14
 |GA_ThrowItem
 |Throws Grenade when invoking PressInputID + ReleaseInputID on it
-| `PressInputID + ReleaseInputID` = throw +
-`PressInputID` = pull throwable out (Primes grenades aswell)
+| `PressInputID + ReleaseInputID` -> throw +
+`PressInputID` -> pull throwable out (Primes grenades aswell)
 |15
 |GA_ThrowCarry +
 GA_ThrowBag_C 
@@ -156,13 +156,13 @@ GA_Saw_FireSawAbility
 |18
 |GA_MaskOnInput
 |activated while the player is holding the mask on keybind
-|`PressInputID` = Begin interaction+ 
-`ReleaseInputID` = Stop Interaction
+|`PressInputID` -> Begin interaction+ 
+`ReleaseInputID` -> Stop Interaction
 
 |19
 |GA_EquipPlacable
 |Pull out Deployable
-| `PressInputID + ReleaseInputID` = Equip and throw
+| `PressInputID + ReleaseInputID` -> Equip and throw
 
 |20
 |SBZEquipNextGadgetAbility
@@ -172,8 +172,8 @@ GA_Saw_FireSawAbility
 |22
 |GA_PlaceMicroCamera , GA_PlaceECMJammer , GA_PlaceMicroCamera , GA_PlaceableTripMine , GA_PlaceItem , GA_Place_TripperLaser , GA_PlaceableSensorTool 
 |Pulls out gadget
-| `PressInputID = pulls out gadget` +
-`PressInputID + ReleaseInputID = pulls out and throws gadget`
+| `PressInputID -> pulls out gadget` +
+`PressInputID + ReleaseInputID -> pulls out and throws gadget`
 
 |25
 |GA_HumanShieldShove
@@ -191,15 +191,15 @@ GA_UseConsumable_C
 |-
 |-
 
-|===
+|->->->
 
 
 
-== Certain Abilities aren't bounded to any player-input:
+->-> Certain Abilities aren't bounded to any player-input:
 
 
-[cols="1,1,1"]
-|===
+[cols->"1,1,1"]
+|->->->
 3+|GA_Downed_C
 3+|GA_PlayerEmote_C
 3+|GA_PlayerThrowBagAnimation
@@ -234,5 +234,5 @@ GA_UseConsumable_C
 3+|SBZPlayerEndCycleDualWieldWeaponAbility
 3+|GA_Equip
 3+|SBZPlayerViewTargetAbility
-|===
+|->->->
 
