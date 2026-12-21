@@ -35,9 +35,8 @@ In the case of multiple **potential** abilities per input/per base ability, Util
 |Input ID |Assosciated Gameplay Ability (s) |Notes
 
 |1
-a|
-[%hardbreaks]
-GA_PlayerJump_C GA_Traverse
+GA_PlayerJump_C +
+GA_Traverse
 |
 
 
@@ -55,22 +54,17 @@ GA_PlayerJump_C GA_Traverse
 |Sprint
 
 |5
-a|
-[%hardbreaks]
-GA_PlayerTarget_C
-SBZARGESTargetAbility
-SBZSawTargetAbility
+|GA_PlayerTarget_C +
+SBZARGESTargetAbility +
+SBZSawTargetAbility 
 |ADS (Aim down sights)
 
 
 |6
-a|
-[%hardbreaks]
-GA_Fire_C
-SBZPlayerFireDualWieldWeaponAbility
-GA_FireM606_C
+|GA_Fire_C +
+SBZPlayerFireDualWieldWeaponAbility +
+GA_FireM606_C +
 GA_FireProjectile_C (M135 ARGES)
-
 |Fire weapon
 
 |7
@@ -90,12 +84,10 @@ GA_FireProjectile_C (M135 ARGES)
 |Reload
 
 |11
-a|
-[%hardbreaks]
-GA_RequestOverkillWeapon
-GA_Request_ThePunch
-GA_Request_Overskill_Operator 
-GA_RequestOverkillWeaponSaw_C 
+|GA_RequestOverkillWeapon +
+GA_Request_ThePunch +
+GA_Request_Overskill_Operator +
+GA_RequestOverkillWeaponSaw_C + 
 |Call OVK Weapon
 
 |12
@@ -120,10 +112,8 @@ GA_RequestOverkillWeaponSaw_C
 
 
 |17
-a|
-[%hardbreaks]
-GA_Melee
-GA_Saw_FireSawAbility
+|GA_Melee +
+GA_Saw_FireSawAbility 
 |Melee
 
 |18
@@ -163,10 +153,8 @@ GA_Saw_FireSawAbility
 |phone activation (Requires Press+Release)
 
 |38
-a|
-[%hardbreaks]
-SBZEquipConsumableAbility
-GA_UseConsumable_C
+|SBZEquipConsumableAbility +
+GA_UseConsumable_C 
 |N/A
 |===
 
