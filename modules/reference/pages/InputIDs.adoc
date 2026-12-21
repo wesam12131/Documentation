@@ -2,7 +2,7 @@
 
 
 
-= InputIDs list
+= InputIDs
 
 List of all the inputIDs,their linked Gameplay Abilities, and their Activation Sequences
 
@@ -36,7 +36,7 @@ Activation sequences are listed in the table below.
 == List of IDs
 
 
-[cols="8%,25%,10%,57%"]
+[cols="~,~,~,~"]
 |===
 | Input ID | Assosciated Gameplay Ability (s) | Notes | Activation Sequence
 
@@ -64,8 +64,8 @@ GA_Traverse
 |4
 |GA_Run_C
 |Sprint
-|`PressInputID` -> b +
-`ReleaseInputID` -> a`
+|`PressInputID` -> Sprint +
+`ReleaseInputID` -> Stop Sprinting`
 
 
 |5
@@ -74,7 +74,7 @@ SBZARGESTargetAbility +
 SBZSawTargetAbility 
 |ADS (Aim down sights)
 |Hold To Target on: (Toggle) +
-`PressInputID + Release` -> ADS/UN-ADS
+`PressInputID + ReleaseInputID` -> ADS/UN-ADS +
 {empty} +
 Hold to Target off: +
 `PressInputID` -> ADS +
@@ -104,7 +104,7 @@ Semi: +
 |8
 |GA_EquipSecondaryWeapon
 |Swap to Secondary
-| `PressInputID`
+|`PressInputID`
 
 |9
 |GA_Interact_C
@@ -144,13 +144,13 @@ GA_RequestOverkillWeaponSaw_C +
 |GA_ThrowCarry +
 GA_ThrowBag_C 
 |
-|PressInputID
+|`PressInputID`
 
 |17
 |GA_Melee +
 GA_Saw_FireSawAbility 
 |Melee
-| `PressInputID`
+|`PressInputID`
 
 |18
 |GA_MaskOnInput
