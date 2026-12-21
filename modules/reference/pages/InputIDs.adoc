@@ -36,7 +36,7 @@ Activation sequences are listed in the table below.
 == List of IDs
 
 
-[cols="8%,32%,10%,50%"]
+[cols="8%,25%,10%,57%"]
 |===
 |Input ID |Assosciated Gameplay Ability (s) |Notes |Activation Sequence
 
@@ -65,8 +65,8 @@ GA_Traverse
 |4
 |GA_Run_C
 |Sprint
-|`PressInputID = Run` +
-`ReleaseInputID = Stop`
+|`PressInputID` -> b
+`ReleaseInputID` -> a`
 
 
 |5
@@ -74,12 +74,12 @@ GA_Traverse
 SBZARGESTargetAbility +
 SBZSawTargetAbility 
 |ADS (Aim down sights)
-|Hold To Target on: (Toggle)
-`PressInputID + Release  = ADS/UN-ADS` +
+|Hold To Target on: (Toggle) +
+`PressInputID + Release`  = ADS/UN-ADS +
 {empty} +
 Hold to Target off: +
-`PressInputID = ADS` +
-`Release  = UN-ADS`
+`PressInputID` = ADS +
+`Release`  = UN-ADS
 
 
 |6
@@ -90,8 +90,8 @@ GA_FireProjectile_C (M135 ARGES)
 |Fire weapon
 
 |Auto/Burst: +
-`PressInputID = Continous Firing`
-`PressInputID +  ReleaseInputID = Fire Once`
+`PressInputID` = Continous Firing
+`PressInputID +  ReleaseInputID` = Fire Once
 
 Semi: +
 `PressInputID` = Fire once
@@ -110,8 +110,8 @@ Semi: +
 |9
 |GA_Interact_C
 |Interact 
-|`PressInputID = Hold Interaction` + 
-`PressInputID + ReleaseInputID = Press Interaction`
+|`PressInputID` = Hold Interactio` + 
+`PressInputID + ReleaseInputID` = Press Interaction`
 
 |10
 |GA_Reload_C
@@ -125,6 +125,7 @@ GA_Request_Overskill_Operator +
 GA_RequestOverkillWeaponSaw_C + 
 |Call OVK Weapon
 | `PressInputID + ReleaseInputID`
+
 |12
 |GA_EquipNextWeapon
 |Swap Weapon Cycle
@@ -138,8 +139,8 @@ GA_RequestOverkillWeaponSaw_C +
 |14
 |GA_ThrowItem
 |Throws Grenade when invoking PressInputID + ReleaseInputID on it
-| PressInputID + ReleaseInputID = throw +
-PressInputID = pull throwable out (Primes grenades aswell)
+| `PressInputID + ReleaseInputID` = throw +
+`PressInputID` = pull throwable out (Primes grenades aswell)
 |15
 |GA_ThrowCarry +
 GA_ThrowBag_C 
@@ -150,18 +151,18 @@ GA_ThrowBag_C
 |GA_Melee +
 GA_Saw_FireSawAbility 
 |Melee
-| PressInputID
+| `PressInputID`
 
 |18
 |GA_MaskOnInput
 |activated while the player is holding the mask on keybind
-|PressInputID = hold + 
-Release = let go
+|`PressInputID` = Begin interaction+ 
+`ReleaseInputID` = Stop Interaction
 
 |19
 |GA_EquipPlacable
 |Pull out Deployable
-| `PressInputID + hold = Equip and throw
+| `PressInputID + ReleaseInputID` = Equip and throw
 
 |20
 |SBZEquipNextGadgetAbility
