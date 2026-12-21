@@ -38,7 +38,7 @@ In the case of multiple **similar/potential** abilities, you can utilize the bas
 == List of IDs
 
 
-[cols="8%,42%,10%,40%", options="header"]
+[cols="8%,42%,10%,40%"]
 |===
 |Input ID |Assosciated Gameplay Ability (s) |Notes |Activation Sequence
 
