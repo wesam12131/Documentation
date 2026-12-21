@@ -3,6 +3,10 @@ antora:
     - require: ./scripts/link-previews.js
     - require: ./scripts/contributors.js
 
+asciidoc:
+  extensions:
+  - '@asciidoctor/tabs'
+
 site:
   title: PAYDAY 3 Modding Documentation
   url: https://payday3-modding.github.io/Documentation

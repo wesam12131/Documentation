@@ -103,4 +103,7 @@ This table maps each vanilla heist name to its code/level name. It is up to date
 
 |SharkNight
 |Feeding Frenzy
+
+|Pusher
+|Bridge the Gap
 |===

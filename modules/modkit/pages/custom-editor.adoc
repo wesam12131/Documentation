@@ -56,7 +56,24 @@ The editor needs the local PAYDAY 3 game path and AES key configured in Project 
 
 Together with the current `AssetRegistry.bin` and JMAP/Suzie setup, this allows supported cooked game assets to appear under their original `/Game/...` paths.
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 Cooked audio assets additionally require the modkit's modified Wwise plugin to have the matching Audiokinetic `ThirdParty` SDK files installed. See xref:getting-started:wwise-setup.adoc[Set Up Wwise].
+
+--
+
+Linux::
++
+--
+Cooked audio assets additionally require the modkit's modified Wwise plugin to have the matching Audiokinetic `ThirdParty` SDK files installed. See xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise] and xref:getting-started:wine-setup-project.adoc#_complete_the_wwise_thirdparty_setup[Complete the Wwise ThirdParty setup].
+
+--
+=====
 
 == Disable cooked game asset loading
 

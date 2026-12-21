@@ -1,0 +1,281 @@
+
+= Set Up Wwise
+:page-social-image: /payday3-modding/getting-started/_images/wwise-install.png
+:page-social-image-alt: Wwise installation options for the modkit setup.
+:description: Install the matching Audiokinetic Wwise SDK and prepare the ThirdParty files required by the PAYDAY 3 modkit.
+
+[IMPORTANT]
+====
+DO NOT INSTALL VISUAL STUDIO 2022 BEFORE WWISE
+====
+
+Wwise is the audio system used by PAYDAY 3. The modkit includes a modified Wwise plugin, but leaves out the Audiokinetic SDK libraries and other non-text `ThirdParty` files. The SDK is the set of development files the plugin needs.
+
+You must obtain those files yourself from Audiokinetic and place them into the Wwise plugin included with the modkit.
+
+Complete this setup even if you are making a texture mod. On this page, install the SDK and locate its folders. Copy them into `ThirdParty` after downloading the modkit on the next page.
+
+[IMPORTANT]
+====
+The Wwise plugin included with the modkit is a modified integration based on *Wwise 2023.1.15.8789.3579*.
+
+Use the matching Wwise 2023.1.15 SDK files. Do not install the latest Wwise SDK and assume it is compatible.
+====
+
+== What the modkit includes
+
+The modkit already contains the modified Wwise plugin source and redistributable text files required by the project.
+
+It does *not* include the Audiokinetic `ThirdParty` SDK payload, including the libraries and other non-text files that would normally be supplied with a complete Wwise Unreal integration.
+
+This means you should *not* replace the Wwise plugin in the modkit with a stock plugin downloaded from Audiokinetic. You only need to obtain the matching Wwise SDK and restore the missing `ThirdParty` content into the plugin that is already present.
+
+== Install the Audiokinetic Launcher
+
+Download the https://www.audiokinetic.com/download/[Audiokinetic Launcher].
+
+Sign in with an Audiokinetic account. If you do not already have one, create an account when prompted.
+
+image::audiokinetic-download.png[Audiokinetic website with the Windows Launcher download highlighted, width=800]
+
+Audiokinetic uses the Launcher to install specific Wwise versions, SDK packages, integrations, and platform files.
+
+In your Distro's terminal, enter the following (replacing `<.exe FILE>` with the downloaded executable):
+
+[,sh]
+----
+7z x <.exe FILE> -o$HOME/Downloads/TEMP/exe
+----
+
+You can add the .exe directory by dragging and dropping the file onto the terminal.
+
+.If you're curious why we need to extract the installer instead of just running it through Wine
+[%collapsible]
+====
+When attempting to use the installer like standard, it will be convinced the "Audiokinetic Launcher" is still currently running. Despite it not at all.
+
+'''
+====
+
+Close/exit that terminal.
+
+In your file browser, navigate to `Downloads/TEMP/exe/$PLUGINSDIR`
+
+Open the directory in the terminal, you can Right-Click on an empty space inside the folder and do so.
+
+Then enter:
+
+[,sh]
+----
+7z x app-64.7z -o$HOME/.wine/drive_c/Audiokinetic
+----
+
+And delete that TEMP folder:
+
+[,sh]
+----
+rm -rf $HOME/Downloads/TEMP
+----
+
+Close/exit that terminal.
+
+== Logging In
+
+In your Distro's terminal, launch Wwise Launcher with the following command:
+
+[,sh]
+----
+wine 'C:\Audiokinetic\Wwise Launcher.exe'
+----
+
+Once opened, top right there's a "Sign in" button. Clicking on it should open your default web browser.
+
+If you see a window pop-up that says something similar to "The program reg.exe has encountered a serious problem", you can just close that window and not worry about it.
+
+[WARNING]
+====
+The process may not work with Chromium based web browsers.
+====
+
+Sign in as usual.
+
+When you meet the page that says: "Welcome Back!" *do not close it*
+
+image::WineWwiseWelcomeBack.png[width=800]
+
+This will not log you in, you need to grab the URL that Audiokinetic Launcher is waiting for.
+
+To do this Press F12 , on your keyboard, with the website.
+
+With Firefox, go to the `Console` tab. There should be a "Prevented navigation to" error with a URL.
+
+image::WineWwiseURL.png[width=800]
+
+That `"ak-launcher://signIn?code= "` URL is `<YOUR URL>`
+
+'''
+
+In a new terminal, enter (replacing `<YOUR URL>` from the previous steps, not including the quotation marks):
+
+[,sh]
+----
+wine 'C:\Audiokinetic\Wwise Launcher.exe' <YOUR URL>
+----
+
+Once entered, close that terminal.
+
+'''
+
+You should now be logged in. If you weren't, go through the process again.
+
+You can close the F12 menu by pressing F12 key again, you can also close the web browser now.
+
+== Install Wwise 2023.1.15
+
+In the Audiokinetic Launcher:
+
+. Open the *Wwise* page.
+. Choose *Install New Version*.
+. Select the `Wwise 2023.1.15` release that matches the modkit integration.
+. Make sure the `Wwise SDK` and `Windows x64` platform files are installed.
+. Complete the installation.
+
+The installer will fail, this is fine. The solution? Keep clicking `Retry` and it'll eventually work.
+
+The modkit integration is based on:
+
+[source,text]
+----
+Wwise 2023.1.15.8789.3579
+----
+image::wwise-install.png[Audiokinetic Launcher Wwise page with the version selection controls highlighted, width=800]
+
+[WARNING]
+====
+Do not use the Launcher's *Integrate Wwise into Project* action on the PAYDAY 3 modkit.
+
+The modkit already contains a modified Wwise integration. Running the normal integration process can replace or modify the plugin files that the modkit depends on.
+====
+
+== Create Desktop Shortcuts
+
+In your Distro's terminal, enter:
+
+[,sh]
+----
+mkdir -p $HOME/bin
+----
+
+=== (Optional) Wwise/Audiokinetic Launcher
+
+Start with: 
+
+[,sh]
+----
+nano $HOME/bin/WwiseLauncher.sh
+----
+
+Then paste this in:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\Audiokinetic\Wwise Launcher.exe"
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x $HOME/bin/WwiseLauncher.sh
+----
+
+To make a desktop file:
+
+[,sh]
+----
+nano "$HOME/Desktop/Wwise Launcher.desktop"
+----
+
+And paste in:
+
+[,sh]
+----
+[Desktop Entry]
+Name=Wwise Launcher
+Type=Application
+Exec=$HOME/bin/WwiseLauncher.sh
+Icon=/usr/share/icons/PD3MIcons/AudiokineticLauncher.png
+StartupNotify=true
+Terminal=true
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x "$HOME/Desktop/Wwise Launcher.desktop"
+----
+
+=== Wwise 2023.1.15.8789
+
+Then to make another:
+
+[,sh]
+----
+nano $HOME/bin/Wwise2023.sh
+----
+
+Then paste this in:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\Audiokinetic\Wwise2023.1.15.8789\Authoring\x64\Release\bin\Wwise.exe"
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x $HOME/bin/Wwise2023.sh
+----
+
+To make a desktop file:
+
+[,sh]
+----
+nano "$HOME/Desktop/Wwise 2023.1.15.desktop"
+----
+
+And paste in:
+
+[,sh]
+----
+[Desktop Entry]
+Name=Wwise 2023.1.15
+Type=Application
+Exec=$HOME/bin/Wwise2023.sh
+Icon=/usr/share/icons/PD3MIcons/Wwise-icon.png
+StartupNotify=true
+Terminal=false
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x "$HOME/Desktop/Wwise 2023.1.15.desktop"
+----
+
+'''
+
+Next: xref:getting-started:wine-visual-studio.adoc[Set Up Visual Studio]

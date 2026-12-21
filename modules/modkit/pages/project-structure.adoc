@@ -58,7 +58,7 @@ IDE metadata such as `.idea/` and `.vs/` may also exist depending on the tools u
 |`AssetRegistry.bin`
 |The current PAYDAY 3 Asset Registry extracted from the game and placed in the modkit root. The editor uses it to discover the game's cooked assets.
 
-|`GenerateJMAP.bat`
+|`GenerateJMAP.bat` or `Linux-GenerateJmap.sh`
 |Runs the JMAP dumping workflow against a clean running PAYDAY 3 instance.
 
 |`.gitignore`

@@ -28,7 +28,25 @@ The JMAP is consumed by Suzie to make the native PAYDAY 3 class types available 
 
 For cooked audio assets, Wwise is a separate requirement. The modkit includes a modified Wwise integration based on Wwise 2023.1.15.8789.3579, but users must supply the required matching `ThirdParty` SDK files themselves.
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 See xref:getting-started:wwise-setup.adoc[Set Up Wwise] for that setup.
+
+--
+
+Linux::
++
+--
+See xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise] and then xref:getting-started:wine-setup-project.adoc#_complete_the_wwise_thirdparty_setup[Complete the Wwise ThirdParty setup] for that setup.
+
+--
+=====
+
 
 == Read-only inspection
 

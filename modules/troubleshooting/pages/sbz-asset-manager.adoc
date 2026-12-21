@@ -5,13 +5,33 @@ This crash can occur when the modkit's JMAP did not generate correctly.
 . Close the editor.
 . Open `<ModkitRoot>/Content/DynamicClasses/` in File Explorer. `<ModkitRoot>` is the folder containing `PAYDAY3.uproject`.
 . Check the `.jmap` file's size in *Properties*. A file smaller than `100 MB` is a sign that generation did not complete correctly.
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
+[start=4]
 . Follow xref:getting-started:install-modkit.adoc#_generate_the_jmap[Generate the JMAP] using a clean running game, then reopen the project and retry the action that crashed.
+
+--
+
+Linux::
++
+--
+[start=4]
+. Follow xref:getting-started:wine-setup-project.adoc#_generate_the_jmap[Generate the JMAP] using a clean running game, then reopen the project and retry the action that crashed.
+
+--
+=====
 
 *Check:* Confirm the script completed successfully and produced a fresh `.jmap` in `Content/DynamicClasses/` before reopening the editor.
 
 [IMPORTANT]
 ====
-A JMAP generated with UE4SS active can be incorrect. If UE4SS is installed, temporarily remove its `dwmapi.dll` before running `GenerateJMAP.bat` again. Keep other mods disabled during generation too.
+A JMAP generated with UE4SS active can be incorrect. If UE4SS is installed, temporarily remove its `dwmapi.dll` before running `GenerateJMAP.bat` or `Linux-GenerateJmap.sh` again. Keep other mods disabled during generation too.
 
 The UE4SS `dwmapi.dll` is located in the game installation under `PAYDAY3/PAYDAY3/Binaries/Win64/` in the layout described here.
 ====

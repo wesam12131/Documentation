@@ -25,7 +25,7 @@ By the end, you will have:
 
 == Before you start
 
-Complete xref:project-setup.adoc[Set Up the Project] and xref:editor-tour.adoc[Editor Tour]. You should have the modkit open in the custom PAYDAY 3 editor, with CrimeFactory available and the game path configured.
+Complete xref:getting-started:index.adoc[Getting Started] and xref:editor-tour.adoc[Editor Tour]. You should have the modkit open in the custom PAYDAY 3 editor, with CrimeFactory available and the game path configured.
 
 You also need:
 

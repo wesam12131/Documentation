@@ -31,7 +31,24 @@ These assets remain game-owned cooked content. They are not copied into the modk
 
 Cooked audio assets also depend on the modkit's modified Wwise integration.
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 The Wwise plugin is included with the modkit, but its Audiokinetic `ThirdParty` SDK files must be supplied by the user as described in xref:getting-started:wwise-setup.adoc[Set Up Wwise].
+
+--
+
+Linux::
++
+--
+The Wwise plugin is included with the modkit, but its Audiokinetic `ThirdParty` SDK files must be supplied by the user as described in xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise] and xref:getting-started:wine-setup-project.adoc#_complete_the_wwise_thirdparty_setup[Complete the Wwise ThirdParty setup].
+
+--
+=====
 
 Without the required matching Wwise files, cooked audio asset support is not fully available even if the rest of the cooked-content setup is correct.
 
@@ -41,7 +58,7 @@ Without the required matching Wwise files, cooked audio asset support is not ful
 ----
 Clean running PAYDAY 3
         |
-        | GenerateJMAP.bat
+        | GenerateJMAP.bat or Linux-GenerateJmap.sh
         v
 JMAP in Content/DynamicClasses
         |

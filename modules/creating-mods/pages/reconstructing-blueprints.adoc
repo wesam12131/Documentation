@@ -9,7 +9,25 @@ This guide explains the notation, traces a real PAYDAY 3 example, and walks thro
 
 == Before you start
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 * Complete xref:getting-started:fmodel-setup.adoc[Set Up FModel] using mappings for your installed game version.
+
+--
+
+Linux::
++
+--
+* Complete xref:getting-started:wine-fmodel-setup.adoc[Set Up FModel] using mappings for your installed game version.
+
+--
+=====
+
 * Make sure the Modkit can browse cooked assets and expose their parent types. See xref:modkit:cooked-assets.adoc[Cooked Assets] and xref:modkit:reflected-types.adoc[Reflected Game Types].
 * Read xref:blueprint-logic.adoc#_blueprint_replacements[Blueprint replacements] for the overall replacement workflow.
 

@@ -21,7 +21,26 @@ In FModel, enable the two decompilation settings shown below:
 
 image::blueprint-fmodel-settings.png[FModel settings with Serialize Script Bytecode and Decompile Blueprint to Pseudo C++ enabled, width=450]
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 . Complete xref:getting-started:fmodel-setup.adoc[Set Up FModel] for your installed game version.
+
+--
+
+Linux::
++
+--
+. Complete xref:getting-started:wine-fmodel-setup.adoc[Set Up FModel] for your installed game version.
+
+--
+=====
+
+[start=2]
 . In FModel's settings, enable *Serialize Script Bytecode* and *Decompile Blueprint to Pseudo C++*.
 . Find the original Widget Blueprint in FModel, right-click it, and select *Decompile Blueprint*.
 . In the custom editor, find the same cooked widget under its original `/Game/...` path and select *Convert to Uncooked*.

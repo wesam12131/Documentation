@@ -8,7 +8,7 @@ The modkit uses a JMAP and Suzie so those native PAYDAY 3 classes can be exposed
 
 == Generate the JMAP
 
-`GenerateJMAP.bat` runs the JMAP dumper against a clean running PAYDAY 3 instance.
+`GenerateJMAP.bat` or `Linux-GenerateJmap.sh` runs the JMAP dumper against a clean running PAYDAY 3 instance.
 
 It does not use `AssetRegistry.bin`.
 

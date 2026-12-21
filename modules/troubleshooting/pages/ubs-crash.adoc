@@ -3,7 +3,29 @@
 An outdated JMAP can cause this crash after PAYDAY 3 updates. The JMAP must describe the same game version as the assets you are opening.
 
 . Close the editor.
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
+[start=2]
 . Follow xref:getting-started:install-modkit.adoc#_generate_the_jmap[Generate the JMAP] with the updated game running and all mods and UE4SS disabled.
+
+--
+
+Linux::
++
+--
+[start=2]
+. Follow xref:getting-started:wine-setup-project.adoc#_generate_the_jmap[Generate the JMAP] with the updated game running and all mods and UE4SS disabled.
+
+--
+=====
+
+[start=3]
 . Confirm that the fresh `.jmap` is in `<ModkitRoot>/Content/DynamicClasses/`.
 . Reopen the project and retry the asset that failed to load.
 
@@ -11,8 +33,7 @@ If it still fails after a game update, follow xref:modkit:updating.adoc#_after_a
 
 [IMPORTANT]
 ====
-If UE4SS is installed, temporarily remove its `dwmapi.dll` before running `GenerateJMAP.bat`.
+If UE4SS is installed, temporarily remove its `dwmapi.dll` before running `GenerateJMAP.bat` or `Linux-GenerateJmap.sh`.
 
 The UE4SS `dwmapi.dll` is located in the game installation under `PAYDAY3/PAYDAY3/Binaries/Win64/` in the layout described here.
 ====
-

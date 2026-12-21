@@ -19,7 +19,26 @@ An uncooked Blueprint is a starting point, not a complete working replacement. L
 
 Use xref:reconstructing-blueprints.adoc[Reconstructing Blueprint Logic from FModel] to learn the pseudo-C++ notation, trace a real game example, and translate a small widget function into nodes.
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 . Complete xref:getting-started:fmodel-setup.adoc[Set Up FModel] for your installed game version.
+
+--
+
+Linux::
++
+--
+. Complete xref:getting-started:wine-fmodel-setup.adoc[Set Up FModel] for your installed game version.
+
+--
+=====
+
+[start=2]
 . In FModel's settings, enable *Serialize Script Bytecode* and *Decompile Blueprint to Pseudo C++*.
 . Find the original Blueprint in FModel.
 . Right-click it and select *Decompile Blueprint*.

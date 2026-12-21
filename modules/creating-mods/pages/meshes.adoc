@@ -1,39 +1,73 @@
 = Meshes
 
-Meshes are 3D objects in the game. A `Static Mesh` has no skeleton; a `Skeletal Mesh` uses a skeleton for animation.
+Meshes are 3D objects in the game. A `Static Mesh` has no skeleton; a `Skeletal Mesh` uses a skeleton for animations or positioning of the mesh.
 This guide covers replacing both types.
 
 [NOTE]
 ====
-This guide assumes you know the basics of Blender and FModel.
+This guide assumes you know the basics when it comes to working with softwares like Blender or other 3D softwares and FModel.
 ====
 
 == Before you start
 
 Read xref:getting-started:fmodel-setup.adoc[Fmodel setup] and xref:modkit:cooked-assets.adoc[Cooked Assets] before continuing. Even if you have made PAYDAY 3 mods before, check these pages for the current workflow.
 
-== Find the model you want to replace
+This page is aimed at model `replacement` 
+
+
+== Workflow for mesh replacing
+
+This section is aimed to teach you how to replace an already eixsting model in the game, it will cover steps ranging from how to find the models, uncooking set models, basic tips for materials all the way 
+to how to import it as a replacement for an already existing mesh and what to look for if some possible issues occur.  
+
+
+
+== Finding the model and uncooking
 
 Locate the original cooked model in the Content Browser under `/Game/...`.
 
-Open the model in read-only mode first and inspect any defaults, references, materials, parent classes, or other information that may be useful when recreating the modified version.
+For safety first open it in read only mode before right clicking the asset in the content browser and `converting it to uncooked`.
 
-== Uncook the model
+image::UE_convert-to-uncooked.png[Picture shoving how to convert a cooked asset into uncooked one, width=200]
 
-Theres no requirement to uncook the dependencies like the `skeleton` and the `physical asset` when it comes to Skeletal meshes.
+
+
+== Finding the model in Fmodel and importing it into Blender
+
+Generaly models either use the `SM_` or `SK_` prefixes where `SM_` stands for static mesh and `SK_` stands for skeletal mesh so in Fmodel search for those.
+
+After you find the model that you want, export it with the right export settings.
+
+
+[CAUTION]
+====
+Fmodel by default doesnt have the right export settings set so after you select your asset for export you will have to change the export settings so that the model exports as correct file type.
+====
+
+image::Fmodel-ExportSettings.png[Fmodel export setting shoving correct export settings, width=600]
+
+
+
+After exporting your model from Fmodel you will have to import it into blender, for you to be able to import it into blender you will need to install this extention https://github.com/DarklightGames/io_scene_psk_psa[psk/pskx importer].
+
+Since the README section on github contains steps on how to import the files into blender it wont be mentioned here and instead follow the steps written there.
+
 
 [NOTE]
 ====
-While Some skeletal meshes do have `Physical asset` some on the other hand dont have it, and when replacing the model you should use the new `Physical asset` that gets generated when importing the model if the original mesh had physical asset.  
+This documentation wont teach you how to instal blender add-ons instead either use google to search up a guide or read the README related to set add-on.
 ====
 
 
-== Import the model into Blender
+== Workflow in Blender and general rules related to blender
 
-After you get the model exported from Fmodel you will open it in blender, for you to be able to open it in blender you will need to install this extention https://github.com/DarklightGames/io_scene_psk_psa[psk/pskx importer]
+[NOTE]
+====
+This documentation wont teach you how to use blender in general, for that please look up a donut tutorial on youtube for your apropriate version of blender, that should teach you basics of how to use this software.
+====
 
+This section will go over what to look after and what are the general mistakes to avoid to make sure your model is correctly set up for export from blender and import into UE5.
 
-== General Rules in Blender
 
 For both mesh types, keep the model at the intended size to avoid unwanted clipping in the game.
 
@@ -47,7 +81,16 @@ image::SkeletalMesh-BlenderSetup.png[Blender setup for a skeletal mesh replaceme
 This is an example, your desired mesh name will be possibly different
 ====
 
-== Export Settings
+
+If you plan on using a material that is already in game instead of using your own you will have to make sure that you have the correct amount of UV maps and that you have the correct amount of material slots.
+
+[WARNING]
+====
+Not doing these steps while trying to use base game material may result in the model having base engine texture grid, model not shoving, game crashing, or unwanted stretching of textures on set model. 
+====
+
+
+=== Export Settings
 
 For exporting you will want to export your model as `.fbx`, theres not much difference between export settings for static meshes and for skeletal meshes but both settings setups are listed below.
 
@@ -72,25 +115,40 @@ You can see that the only difference is including/excluding the armature and tic
 
 When you Export your model as `.fbx` you will want to make sure its named the same way as it is in the game. 
 
-== Importing the model into UE Editor
 
-When importing your edited model into UE first drag and drop your `.fbx` into your mods folder (if you are importing a skeletal mesh make sure you also select the correct skeleton in the import settings)
 
-[WARNING]
-====
-Some meshes can have `CPU access` checked, please make sure your mesh also has this setting enabled/disabled depending on the original mesh or your mod might cause the model to not show or in worst case crash your game. 
-====
 
-After that you will go back to where the original game asset is and delete it,
-when deleting it there is a possibility that the project will ask you if you want to `force delete` or `replace reference`,
-you will select the `replace reference` option and select your modded model, this will make sure the rest of your project doesnt possibly get messed up.
-If the project wont give you this option you can simply delete the mesh.
-From here you will take the mesh that is in your mods folder and move it to the folder where the original model was.
+
+== Importing the model as replacement into UE Editor
+
+Open the base game uncooked model and look for the the `asset details` tab.
+
+image::UE_Asset-Details_Tab.png[Image Showig a highlighted Asset details tab, width=1000]
+
+In the tab either search for or scroll down until you find the `Import settings` section.
+
+image::UE_Import-Settings_Section.png[Image Showig a highlighted sub section called import settings, width=500]
+
+Under the `Import settings` youre looking for the `File path` part.
+
+image::UE_File-Path_Navigation.png[Image Showig a subsection of the import settings called file path, width=400]
+
+Here you will click on the rectangle with 3 dots.
+
+image::UE_3Dots_Navigation.png[Image Showig  3 dots to open a file explorer to allow the user to import their own model, width=300]
+
+it should open a file explorer from which youll want to locate your `.fbx` model and select it.
+
+After selecting it you will want to click the `reimport mesh` button to update the mesh, the result should be that the base game model should get replaced by your custom model.
+
+image::UE_Reimport-mesh_Button.png[Image Showig a highlighted Reimport mesh button, width=1000]
+
+And last step, save the changes.
 
 
 == Your mod/PAL Setup
 
-For your PAL setup you will want to include only the Static or Skeletal mesh, and keep the rest of the assets like materials, physical asset and textures in your mod folder.
+For your PAL setup you will want to include only the Static or Skeletal mesh, and keep the rest of the assets like materials and textures in your mod folder.
 
 [WARNING]
 ====
@@ -107,7 +165,7 @@ The general workflow for mesh replacement is:
 . Do your modifications to your model (adjust, edit, completely swap).
 . Make sure you configured the structure in blender right.
 . Export the model with proper settings depending on the mesh type.
-. Import and replace the uncooked asset with your model under the same name, if importing skeletal mesh make it refer to the proper skeleton.
+. Import your model into UE
 . Setup your PAL properly.
 . Package and test out your mod.
  

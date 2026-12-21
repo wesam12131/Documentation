@@ -1,0 +1,199 @@
+= Set Up Wine
+
+== Wine
+
+Wine Version 11.23 (development branch) is what the steps use at a minimum.
+
+[NOTE] 
+====
+Using Wine on the Development branch means Wine is constantly being updated. This means that these steps can become irrelevant in the matter of an update.
+====
+
+Installing Wine will vary depending on the Linux Distro used:
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=distro]
+=====
+Arch::
++
+--
+By default, pacman will install the latest, development, version of wine.
+
+To install run this:
+
+[,sh]
+----
+sudo pacman -S wine winetricks
+----
+
+--
+
+Ubuntu::
++
+--
+https://gitlab.winehq.org/wine/wine/-/wikis/Debian-Ubuntu[Go to the official page on how to install Wine^]
+
+[,sh]
+----
+sudo apt install winetricks
+----
+
+--
+
+Fedora::
++
+--
+By default, dnf will install the latest, development, version of wine.
+
+To install run this:
+
+[,sh]
+----
+sudo dnf install wine winetricks
+----
+
+--
+=====
+
+[TIP]
+====
+If you're using a script, like https://github.com/rxappdev/RememberWindowPositions[Remember Window Positions^] for KDE Plasma, in your Blacklist add:
+
+[source,text]
+----
+*.exe
+----
+
+====
+
+== Winecfg
+
+[NOTE]
+====
+These steps are under the impression you have an empty default Wineprefix (Home/.wine), using external Wineprefixes is not considered during these steps.
+====
+
+Enter the config (Install Wine Mono if prompted):
+
+[,sh]
+----
+winecfg
+----
+
+In the `Drives` tab, you need to make a new drive letter, `Y:`. That drive needs to point to your current user's home folder.
+
+.Example
+[%collapsible]
+====
+image::WineYDrive.png[]
+====
+
+Ensure you click Apply, then close the config window.
+
+Then enter:
+
+[,sh]
+----
+wine reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f
+----
+
+To fix potential black/blank windows appearing along the process.
+
+== Winetricks
+
+Enter and install the following:
+
+[,sh]
+----
+sudo winetricks --self-update
+----
+
+[,sh]
+----
+winetricks corefonts dxvk d3dcompiler_47 vkd3d vcrun2022 dotnet48 dotnetdesktop10 && winecfg -v win10
+----
+
+== winmetadata
+
+To properly install Visual Studio 2022, Wine needs some Windows files. You do not need to install Windows 11 for this, we can grab the files we need from the https://www.microsoft.com/en-us/software-download/windows11[Windows 11 install .iso^]
+
+Once it's downloaded, we need to extract it with 7z.
+
+Install 7z:
+
+[tabs,sync-group-id=distro]
+=====
+Arch::
++
+--
+[,sh]
+----
+sudo pacman -S p7zip
+----
+
+--
+
+Ubuntu::
++
+--
+[,sh]
+----
+sudo apt install p7zip-full
+----
+
+--
+
+Fedora::
++
+--
+[,sh]
+----
+sudo dnf install p7zip p7zip-plugins
+----
+
+--
+=====
+
+To extract what we need from the .iso, enter the following (replacing the `<.iso FILE>` with the downloaded file):
+
+[,sh]
+----
+7z x <.iso FILE> -r "*.wim" -o$HOME/Downloads/TEMP/Wim
+----
+
+You can add the .iso directory by dragging and dropping the file onto the terminal.
+
+Then enter:
+
+[,sh]
+----
+7z x $HOME/Downloads/TEMP/Wim/sources/install.wim -r "*.winmd" -o$HOME/Downloads/TEMP/Winmd
+----
+
+[,sh]
+----
+cp -a $HOME/Downloads/TEMP/Winmd/1/Windows/System32/WinMetadata/*.winmd $HOME/.wine/drive_c/windows/system32/winmetadata/
+----
+
+[,sh]
+----
+cp -a $HOME/Downloads/TEMP/Winmd/1/Windows/SysWOW64/WinMetadata/*.winmd $HOME/.wine/drive_c/windows/syswow64/winmetadata/
+----
+
+== Icons
+
+Download the https://gamest23.github.io/PD3WwiseAudioModding/First%20Time%20Setup/Linux/dwn/IconPack.zip[icon pack]
+
+And enter (replacing the `<.zip FILE>` with the downloaded file):
+
+[,sh]
+----
+sudo 7z x <.zip FILE> -o/usr/share/icons/PD3MIcons
+----
+
+You can add the .zip directory by dragging and dropping the file onto the terminal.
+
+'''
+
+Next: xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise]

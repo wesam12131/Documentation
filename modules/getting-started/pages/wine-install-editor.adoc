@@ -1,0 +1,166 @@
+= Install the Custom Editor
+:page-social-image: /payday3-modding/getting-started/_images/installer-navigation.png
+:page-social-image-alt: The custom PAYDAY 3 Editor installer.
+
+== Install Github CLI (for windows/wine)
+
+Download the Windows MSI installer version for https://cli.github.com/[Github CLI^]
+
+Install it into wine with (replacing `<.msi FILE>` with the downloaded file):
+
+[,sh]
+----
+wine <.msi FILE>
+----
+
+Go through the installer as usual.
+
+[IMPORTANT]
+====
+Do not install Linux's version of Github CLI.
+====
+
+== The Custom Editor
+
+The PAYDAY 3 modkit uses a custom Unreal Engine {pd3-engine-version} editor with compatibility changes required by the PAYDAY 3 development environment.
+
+The custom editor is distributed through the https://github.com/NadzW/UnrealEngine-PD3Compatibility[UnrealEngine-PD3Compatibility GitHub repository^].
+
+[IMPORTANT]
+====
+A stock Unreal Engine installation from the Epic Games Launcher is not a drop-in replacement for this editor.
+
+Use the editor build provided for the current modkit release.
+====
+
+.GitHub access and the 404 page
+[%collapsible]
+=====
+
+The custom editor repository is based on Unreal Engine source and is only visible to GitHub accounts that have access to Epic Games' Unreal Engine repositories.
+
+If the repository link opens a GitHub *404 - Page not found* page, the link may still be correct. GitHub hides restricted repositories from accounts that do not have permission to view them.
+
+Before downloading the custom editor, make sure your GitHub account is authorized for Unreal Engine source access.
+
+To become authorized for Unreal Engine source access:
+
+Epic's official instructions are available at https://www.unrealengine.com/ue-on-github[Unreal Engine on GitHub].
+
+. Create or sign in to a personal https://github.com/[GitHub account].
+. Sign in to your https://www.epicgames.com/account/[Epic Games account].
+. Open your Epic Games account settings and go to *Apps & Accounts* or *Connections*, then open the *Accounts* section.
+. Find *GitHub* and select *Connect*.
+. If prompted, accept the Unreal Engine End User License Agreement and continue with *Link Account*.
+. On GitHub, select *Authorize EpicGames* when the Epic Games OAuth authorization page appears.
+. Check the email address associated with your GitHub account for an invitation to join the *@EpicGames* GitHub organization.
+. Accept the invitation by selecting *Join @EpicGames*.
+
+image::organization-check.png[GitHub account settings showing membership in the EpicGames organization, width=800]
+
+[IMPORTANT]
+====
+The GitHub organization invitation must be accepted within seven days. Linking the accounts without accepting the organization invitation is not enough to gain access to the Unreal Engine source repositories.
+====
+
+You can verify that authorization is working by opening https://github.com/EpicGames/UnrealEngine[EpicGames/UnrealEngine] while signed in to GitHub.
+
+If that repository opens normally, return to https://github.com/NadzW/UnrealEngine-PD3Compatibility[UnrealEngine-PD3Compatibility] and refresh the page.
+
+If *EpicGames/UnrealEngine* still shows a 404 page, check that:
+
+* You are signed in to the same GitHub account that you linked to Epic Games.
+* You accepted the *@EpicGames* organization invitation.
+* The invitation has not expired.
+* You are using a personal GitHub account. GitHub Enterprise managed user accounts cannot join the external *@EpicGames* organization.
+
+If the invitation expired or the account link did not complete correctly, disconnect and reconnect the GitHub account from your Epic Games account, then accept the new invitation.
+
+'''
+=====
+
+== Download the editor
+
+Open the https://github.com/NadzW/UnrealEngine-PD3Compatibility[custom editor repository^] and use the release that matches the current PAYDAY 3 modkit.
+
+image::releases-navigation.png[Custom editor repository with the Releases link highlighted, width=800]
+
+There are two supported ways to install it:
+
+* Install using the installer, recommended for most users.
+* Manual installation, useful if you want to manage the editor files yourself.
+
+The installer is the recommended installation method.
+
+Use manual installation if you do not want to use the installer or need direct control over where the custom editor is stored.
+
+[tabs]
+=====
+Install using the installer::
++
+--
+image::installer-navigation.png[GitHub release with the UE5-PD3-Installer.exe download highlighted, width=800]
+
+. Open the repository's *Releases* section.
+. Download the installer from the latest compatible release.
+. Run the installer with (replacing `<.exe FILE>` with the downloaded file):
+
+[,sh]
+----
+wine <.exe FILE>
+----
+
+You can add the .exe directory by dragging and dropping the file onto the terminal.
+
+[start=4]
+. Choose the root `C:\` drive as your directory (you may have to manually input it `C:\UE5_PD3`).
+. Allow the installer to download or extract the custom editor files.
+. Wait for installation to complete.
+
+After installation, the editor executable should be available beneath the installed engine directory at:
+
+[source,text]
+----
+Engine\Binaries\Win64\UnrealEditor.exe
+----
+--
+
+Manual installation::
++
+--
+. Open the repository's *Releases* section.
+. Download the manual editor package for the release that matches the current modkit.
+. Create a dedicated folder for the PAYDAY 3 custom editor within the .wine directory:
+
+[,sh]
+----
+mkdir $HOME/.wine/drive_c/UE5_PD3
+----
+
+[start=4]
+. Extract the complete package into that folder:
+
+[,sh]
+----
+7z x <.zip FILE> -o$HOME/.wine/drive_c/UE5_PD3
+----
+
+[start=5]
+. Keep the directory structure from the archive intact.
+. Locate `Engine\Binaries\Win64\UnrealEditor.exe` inside the extracted editor.
+
+Do not copy individual engine DLLs, executables, plugins, or other files into another Unreal Engine installation. The editor should be kept as a complete matching build.
+--
+=====
+
+== Updating the custom editor
+
+When a new compatibility build is released, use the update instructions provided with that release.
+
+Though a lot of the time, you can just run the provided installer .exe file you downloaded previously again.
+
+Do not assume that files from older and newer builds can be mixed safely. If an update requires a clean installation, install the new build into a fresh directory or remove the old build as instructed by the release notes.
+
+'''
+
+Next: xref:getting-started:wine-setup-project.adoc[Set Up Modkit Project]

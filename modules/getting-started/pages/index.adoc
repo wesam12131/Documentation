@@ -34,6 +34,11 @@ You do not need to understand PAYDAY 3 reverse engineering or Unreal Engine inte
 
 == The path
 
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 . xref:what-you-can-make.adoc[See what the toolchain can make.]
 . xref:how-it-works.adoc[Understand the custom editor, CrimeFactory, and PDML.]
 . xref:requirements.adoc[Install the prerequisites.]
@@ -46,6 +51,28 @@ You do not need to understand PAYDAY 3 reverse engineering or Unreal Engine inte
 . xref:first-mod.adoc[Create your first mod by replacing the title and main-menu logos.]
 . xref:package-mod.adoc[Forge it.]
 . xref:install-test.adoc[Load and test it in PAYDAY 3.]
+
+--
+
+Linux::
++
+--
+. xref:what-you-can-make.adoc[See what the toolchain can make.]
+. xref:how-it-works.adoc[Understand the custom editor, CrimeFactory, and PDML.]
+. xref:requirements.adoc[Install the prerequisites.]
+. xref:getting-started:wine-setup.adoc[Set Up Wine]
+. xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise]
+. xref:getting-started:wine-visual-studio.adoc[Set Up Visual Studio]
+. xref:getting-started:wine-fmodel-setup.adoc[Set Up FModel]
+. xref:getting-started:wine-install-editor.adoc[Install Custom Editor]
+. xref:getting-started:wine-setup-project.adoc[Set Up Modkit Project]
+. xref:editor-tour.adoc[Learn the important editor areas.]
+. xref:first-mod.adoc[Create your first mod by replacing the title and main-menu logos.]
+. xref:package-mod.adoc[Forge it.]
+. xref:install-test.adoc[Load and test it in PAYDAY 3.]
+
+--
+=====
 
 [NOTE]
 ====

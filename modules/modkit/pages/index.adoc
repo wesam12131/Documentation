@@ -55,7 +55,26 @@ The cooked-content workflow depends on the following local data and configuratio
 |Required by the modkit's modified Wwise plugin and needed for support for PAYDAY 3 cooked audio assets.
 |===
 
+
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 For the setup sequence, see xref:getting-started:wwise-setup.adoc[Set Up Wwise] and xref:getting-started:install-modkit.adoc[Install the Modkit].
+
+--
+
+Linux::
++
+--
+For the setup sequence, see xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise] and xref:getting-started:wine-setup-project.adoc[Set Up Modkit Project].
+
+--
+=====
 
 == Where to go next
 

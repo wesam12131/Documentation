@@ -16,4 +16,21 @@ Planned guides in this section include:
 * Sound effects
 * Music and soundtracks
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 For the Wwise installation required by the modkit itself, see xref:getting-started:wwise-setup.adoc[Set Up Wwise].
+
+--
+
+Linux::
++
+--
+For the Wwise installation required by the modkit itself, see xref:getting-started:wine-wwise-setup.adoc[Set Up Wwise] and xref:getting-started:wine-setup-project.adoc#_complete_the_wwise_thirdparty_setup[Complete the Wwise ThirdParty setup].
+
+--
+=====

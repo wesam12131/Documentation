@@ -1,0 +1,634 @@
+= Set Up Modkit Project
+
+The modkit contains the PAYDAY 3 development project and the tooling used to author mods.
+
+In these guides, `<ModkitRoot>` means the folder containing `PAYDAY3.uproject`.
+
+== Install Git (for windows/wine)
+
+Install the https://git-scm.com/install/windows[Windows version of Git^] into your WinePrefix (replacing the `<.exe FILE>` with the downloaded file):
+
+[,sh]
+----
+wine <.exe FILE>
+----
+
+You can add the .exe directory by dragging and dropping the file onto the terminal.
+
+Installing it is just as easy as keep clicking Next until it's installed.
+
+[IMPORTANT]
+====
+The scripts included with the modkit project uses the windows version of Git, do not use the linux native version of Git.
+====
+
+== Install the project
+
+Open the https://github.com/PAYDAY3-Modding/PD3-Modkit[Modkit GitHub repository^].
+
+You can either:
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=modkitinstall]
+=====
+Clone::
++
+--
+[IMPORTANT]
+====
+Do not use Linux's version of Git, you need to install the https://git-scm.com/install/windows[Windows version of Git] into your WinePrefix.
+====
+
+. Clone the repository to the wine's root `C:\` drive.
+
+[,sh]
+----
+cd ~/.wine/drive_c
+----
+
+[,sh]
+----
+WINEDEBUG=fixme-all wine cmd /c git clone https://github.com/PAYDAY3-Modding/PD3-Modkit
+----
+
+[start=2]
+. Fork it and clone your fork to the wine's root `C:\` drive.
+
+[,sh]
+----
+cd ~/.wine/drive_c
+----
+
+[,sh]
+----
+WINEDEBUG=fixme-all wine cmd /c git clone <YOUR GITHUB FORK URL>
+----
+
+--
+Download Zip::
++
+--
+[WARNING]
+====
+Downloading the project as a ZIP may cause issues with the modkit updater. Cloning the repository or your fork is recommended.
+====
+
+Choose *Code > Download ZIP* and extract the project to the wine's root `C:\` drive:
+
+[,sh]
+----
+7z x <.zip FILE> -o$HOME/.wine/drive_c
+----
+
+You can add the .zip directory by dragging and dropping the file onto the terminal.
+
+--
+=====
+
+image::installmodkit-navigation.png[Modkit repository with the Code menu open and Download ZIP visible, width=800]
+
+== Complete the Wwise `ThirdParty` setup
+
+[IMPORTANT]
+====
+Wwise ThirdParty setup is necessary for the project to be built. Without it, the Project will refuse to be built.
+====
+
+The modkit contains a modified Wwise integration based on *Wwise 2023.1.15.8789.3579*, but the Audiokinetic SDK libraries and other non-text `ThirdParty` files are not distributed with it.
+
+Copy the required `include` and matching Windows `x64_*` SDK folders from your Wwise 2023.1.15.8789 install, to your project's Wwise plugin ThirdParty folder:
+
+
+[tabs,sync-group-id=modkitinstall]
+====
+Clone::
++
+--
+[,sh]
+----
+mkdir -p $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/include $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty/include
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/x64_vc160 $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty/x64_vc160
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/x64_vc170 $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty/x64_vc170
+----
+
+--
+Download Zip::
++
+--
+[,sh]
+----
+mkdir -p $HOME/.wine/drive_c/PD3-Modkit/Plugins/Wwise/ThirdParty
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/include $HOME/.wine/drive_c/PD3-Modkit-main/Plugins/Wwise/ThirdParty/include
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/x64_vc160 $HOME/.wine/drive_c/PD3-Modkit-main/Plugins/Wwise/ThirdParty/x64_vc160
+----
+
+[,sh]
+----
+cp -r $HOME/.wine/drive_c/Audiokinetic/Wwise2023.1.15.8789/SDK/x64_vc170 $HOME/.wine/drive_c/PD3-Modkit-main/Plugins/Wwise/ThirdParty/x64_vc170
+----
+
+--
+====
+
+Do not replace the bundled modified Wwise plugin with the stock Audiokinetic integration. Only restore the missing `ThirdParty` SDK payload as described on the Wwise setup page.
+
+== Add the current `AssetRegistry.bin`
+
+[IMPORTANT]
+====
+The modkit does *not* include a generated JMAP nor `AssetRegistry.bin`.
+
+After downloading the modkit, there are two separate pieces of game data that must be refreshed for your installed PAYDAY 3 version:
+
+* `AssetRegistry.bin`, which is extracted from the game and placed in the modkit root so the editor can discover and load cooked PAYDAY 3 assets.
+* The JMAP, which is dumped from a clean running PAYDAY 3 process by `Linux-GenerateJmap.sh` and is then used by Suzie to generate the modkit's native class stubs.
+
+`AssetRegistry.bin` is *not* an input to `Linux-GenerateJmap.sh`.
+====
+
+Open FModel with your PAYDAY 3 installation selected, locate the game's `AssetRegistry.bin`, and export the file using FModel's raw file export/save functionality.
+
+image::assetRegistry-location.png[AssetRegistry.bin beside PAYDAY3.uproject in the modkit root folder, width=800]
+
+Copy the extracted file to your project:
+
+[tabs,sync-group-id=modkitinstall]
+====
+Clone::
++
+--
+[,sh]
+----
+cp $HOME/.wine/drive_c/Fmodel/Output/Exports/PAYDAY3/AssetRegistry.bin $HOME/.wine/drive_c/PD3-Modkit/
+----
+
+--
+Download Zip::
++
+--
+[,sh]
+----
+cp $HOME/.wine/drive_c/Fmodel/Output/Exports/PAYDAY3/AssetRegistry.bin $HOME/.wine/drive_c/PD3-Modkit-main/
+----
+
+--
+====
+
+The editor uses this asset registry to know which cooked PAYDAY 3 assets exist and which cooked packages it can resolve and load through the modkit's cooked-asset workflow.
+
+[NOTE]
+====
+`AssetRegistry.bin` is an asset catalogue used by the editor. It is separate from both the FModel `.usmap` mapping file and the modkit JMAP.
+====
+
+You do not need to extract the game's cooked assets into the modkit `Content` directory. The editor references the installed game's cooked content rather than requiring redistributed copies of those assets.
+
+Make sure `AssetRegistry.bin` comes from the same PAYDAY 3 version that you intend to mod.
+
+== Permissions and Scripts
+
+By default, scripts provided by the project cannot run on its own due to security reason. To give them permission to open/run, run this command:
+
+[tabs,sync-group-id=modkitinstall]
+=====
+Clone::
++
+--
+[,sh]
+----
+chmod +x $HOME/.wine/drive_c/PD3-Modkit/Linux-Build-PD3Modkit.sh && chmod +x $HOME/.wine/drive_c/PD3-Modkit/Linux-GenerateJmap.sh && chmod +x $HOME/.wine/drive_c/PD3-Modkit/Linux-JukeboxSetup.sh
+----
+
+--
+Download Zip::
++
+--
+[,sh]
+----
+chmod +x $HOME/.wine/drive_c/PD3-Modkit-main/Linux-Build-PD3Modkit.sh && chmod +x $HOME/.wine/drive_c/PD3-Modkit-main/Linux-GenerateJmap.sh && chmod +x $HOME/.wine/drive_c/PD3-Modkit-main/Linux-JukeboxSetup.sh
+----
+
+--
+=====
+
+== Generate the JMAP
+
+The JMAP is generated from the *running game*, not from `AssetRegistry.bin`.
+
+Do this after downloading or updating the modkit, and repeat it after PAYDAY 3 updates so the reflected native game data stays in sync with the installed game version.
+
+[IMPORTANT]
+====
+Without the JMAP in its proper location, the project will not open/crash.
+====
+
+=== 1. Prepare a clean PAYDAY 3 installation
+
+Before generating the JMAP, temporarily remove or disable all PAYDAY 3 mods and UE4SS:
+
+`/PAYDAY3/PAYDAY3/Content/Paks/~mods`
+
+`/PAYDAY3/PAYDAY3/Mods`
+
+`/PAYDAY3/PAYDAY3/Binaries/Win64/UE4SS`
+
+`/PAYDAY3/PAYDAY3/Binaries/Win64/dwmapi.dll`
+
+The JMAP should be dumped from an unmodified PAYDAY 3 process so the generated reflection data represents the stock game rather than classes or objects introduced or altered by runtime mods.
+
+[WARNING]
+====
+Do not generate the JMAP while UE4SS or other mods are installed and active in PAYDAY 3.
+====
+
+=== 2. Start PAYDAY 3
+
+Launch PAYDAY 3 with the clean setup and leave the game running.
+
+`Linux-GenerateJmap.sh` works against the live PAYDAY 3 process and runs the JMAP dumper on the running game.
+
+=== 3. Run `Linux-GenerateJmap.sh`
+
+With PAYDAY 3 running, run this in your Distro's terminal:
+
+[tabs,sync-group-id=modkitinstall]
+====
+Clone::
++
+--
+[source,text]
+----
+Home/.wine/drive_c/PD3-Modkit/Linux-GenerateJmap.sh
+----
+
+--
+Download Zip::
++
+--
+[source,text]
+----
+Home/.wine/drive_c/PD3-Modkit-main/Linux-GenerateJmap.sh
+----
+
+--
+====
+
+[NOTE]
+====
+If you've never ran this script before, it will prompt you to clone and compile the forked https://github.com/NadzW/jmap[JMAP dumper^] (requires https://rust-lang.org/[rust^]/rustup).
+
+[,sh]
+----
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+----
+
+====
+
+Follow any prompts printed by the script while it connects to the running game and dumps the current JMAP.
+
+*Check:* After the script finishes, confirm that a `.jmap` file is present in:
+
+`<ModkitRoot>/Content/DynamicClasses`
+ 
+If it is missing or the script reports an error, keep the clean game running, check the script's error message, and rerun it before opening the project.
+
+[NOTE]
+====
+The generated JMAP is local generated data. It is not included with the modkit download, so this step must be completed on a new modkit installation before the current reflected game data is available.
+====
+
+== Run `Linux-JukeboxSetup.sh`
+
+Before opening the project, run this in your Distro’s terminal:
+
+[tabs,sync-group-id=modkitinstall]
+====
+Clone::
++
+--
+[,sh]
+----
+Home/.wine/drive_c/PD3-Modkit/Linux-JukeboxSetup.sh
+----
+
+--
+Download Zip::
++
+--
+[,sh]
+----
+Home/.wine/drive_c/PD3-Modkit-main/Linux-JukeboxSetup.sh
+----
+
+--
+====
+
+The script downloads or updates JukeboxMod in `<ModkitRoot>/Mods/JukeboxMod`.
+
+. The script needs an internet connection to download or update the files.
+. Wait for the script to report `JukeboxMod is installed`, then close it.
+
+*Check:* Confirm that `<ModkitRoot>/Mods/JukeboxMod` contains the downloaded mod files. If the script reports `JukeboxMod failed to install`, resolve the error shown and rerun it before opening the project.
+
+== Building the Project
+
+Requires PowerShell
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=distro]
+=====
+Arch::
++
+--
+Install (requires https://github.com/morganamilo/paru[paru^]):
+[,sh]
+----
+paru -S powershell-bin
+----
+
+--
+
+Ubuntu::
++
+--
+[,sh]
+----
+sudo apt update
+----
+
+Add Microsoft's repository:
+
+[,sh]
+----
+wget -q https://packages.microsoft.com/config/ubuntu/$(. /etc/os-release && echo $VERSION_ID)/packages-microsoft-prod.deb
+----
+
+Register the repository:
+
+[,sh]
+----
+sudo dpkg -i packages-microsoft-prod.deb
+----
+
+[,sh]
+----
+rm packages-microsoft-prod.deb
+----
+
+Install:
+
+[,sh]
+----
+sudo apt update
+----
+
+[,sh]
+----
+sudo apt install -y powershell
+----
+
+--
+
+Fedora::
++
+--
+
+Add Microsoft's repository:
+
+[,sh]
+----
+sudo dnf install https://packages.microsoft.com/config/rhel/$(rpm -E %rhel)/packages-microsoft-prod.rpm
+----
+
+Install:
+
+[,sh]
+----
+sudo dnf install powershell
+----
+
+--
+=====
+
+There is a provided script in the `<ModkitRoot>` to build, and rebuild the modkit project.
+
+`Linux-Build-PD3Modkit.sh`
+
+Run this script in your Distro's terminal, and go through the prompts.
+
+[IMPORTANT]
+====
+xref:getting-started:wine-setup-project.adoc#_complete_the_wwise_thirdparty_setup[Wwise ThirdParty] setup is necessary for the project to be built. Without it, the Project will refuse to be built.
+====
+
+== Create a Desktop Shortcut
+
+Start with: 
+
+[,sh]
+----
+nano $HOME/bin/PD3Modkit.sh
+----
+
+Then paste this in:
+
+[tabs,sync-group-id=modkitinstall]
+=====
+Clone::
++
+--
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\UE5_PD3\Engine\Binaries\Win64\UnrealEditor.exe" "C:\PD3-Modkit\PAYDAY3.uproject" -ExecCmds="Slate.EnableTooltips 0"
+----
+
+[IMPORTANT]
+====
+If you're using an Nvidia GPU as your primary GPU, use this instead:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\UE5_PD3\Engine\Binaries\Win64\UnrealEditor.exe" "C:\PD3-Modkit\PAYDAY3.uproject" -vulkan -ExecCmds="Slate.EnableTooltips 0"
+----
+
+====
+
+--
+Download Zip::
++
+--
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\UE5_PD3\Engine\Binaries\Win64\UnrealEditor.exe" "C:\PD3-Modkit-main\PAYDAY3.uproject" -ExecCmds="Slate.EnableTooltips 0"
+----
+
+[IMPORTANT]
+====
+If you're using an Nvidia GPU as your primary GPU, use this instead:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\UE5_PD3\Engine\Binaries\Win64\UnrealEditor.exe" "C:\PD3-Modkit-main\PAYDAY3.uproject" -vulkan -ExecCmds="Slate.EnableTooltips 0"
+----
+
+====
+
+--
+=====
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+[NOTE]
+====
+Currently, the tool tips (the side menu that appears when hovering over assets) does not work properly. It also occasionally causes crashes. Thus why the launch flag at the end of this .sh file exists.
+====
+
+Then do:
+
+[,sh]
+----
+chmod +x $HOME/bin/PD3Modkit.sh
+----
+
+To make a desktop file:
+
+[,sh]
+----
+nano "$HOME/Desktop/PAYDAY3 Modkit.desktop"
+----
+
+And paste in:
+
+[,sh]
+----
+[Desktop Entry]
+Name=PAYDAY3 Modkit
+Type=Application
+Exec=$HOME/bin/PD3Modkit.sh
+Icon=/usr/share/icons/PD3MIcons/UE5-PD3.png
+StartupNotify=true
+Terminal=false
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x "$HOME/Desktop/PAYDAY3 Modkit.desktop"
+----
+
+If everything was done properly, you should now be able to open the project with the newly created shortcut.
+
+== Configure the PAYDAY 3 Cooked Editor
+
+On the first boot, it'll prompt for the location of your PAYDAY 3 installation and the AES key. For the location of your PAYDAY 3 installation, set the drive letter at the start with `Z:\` and point to your install directly. The AES key is the same from setting up FModel:
+
+[,text]
+----
+0x27DFBADBB537388ACDE27A7C5F3EBC3721AF0AE0A7602D2D7F8A16548F37D394
+----
+
+[WARNING]
+====
+Do not end the Cooked Editor's *PAYDAY 3 Installation Directory* with a forward slash (`/`) or backslash (`\`). Remove any trailing slash so the path ends with the installation folder name, for example:
+
+`Z:/mnt/2TBSSD/SteamLibrary/steamapps/common/PAYDAY3`
+====
+
+Restart the editor after applying. The retail IoStore containers are mounted during editor startup.
+
+You can change these settings later within:
+
+*Edit > Project Settings* and under Plugins, select *PAYDAY 3 Cooked Editor*.
+
+== Configure the PAYDAY 3 game path
+
+After configuring the Cooked Editor and restarting the editor, check CrimeFactory's game path. Its *PAYDAY 3 Game Path* is populated automatically from the Cooked Editor's *PAYDAY 3 Installation Directory*.
+
+. Open *Edit > Project Settings*.
+. Search for *CrimeFactory*.
+. Confirm that *PAYDAY 3 Game Path* matches the base installation folder you set in *PAYDAY 3 Cooked Editor*. If the field is empty or incorrect, set it to that same folder.
+
+[WARNING]
+====
+Do not end CrimeFactory's *PAYDAY 3 Game Path* with a forward slash (`/`) or backslash (`\`). Remove any trailing slash so the path ends with the installation folder name, for example:
+
+`Z:/mnt/2TBSSD/SteamLibrary/steamapps/common/PAYDAY3`
+====
+
+image::CrimeFactory-project-settings.png[CrimeFactory project settings for PAYDAY 3, width=800]
+
+The key settings shown here are:
+
+* *PAYDAY 3 Game Path* points CrimeFactory at your local game install and is populated from the Cooked Editor's installation directory.
+* *Copy Mods To Game* copies forged mods to the game automatically after a successful forge.
+* *Launch Game After Packing* controls whether the game is launched after the forge step. The current UI still uses the word *Packing* here.
+* *Additional ZIP Export Folder* points where should your mods be stored as a `.zip` ready for distribution.
+
+CrimeFactory uses the configured game installation for workflows that need access to the locally installed game's data.
+
+[IMPORTANT]
+====
+Point the setting at your own PAYDAY 3 installation.
+
+Do not copy base-game packages into the modkit repository.
+====
+
+
+== Additional data
+
+Some development builds of the tooling may require supporting reflection or mapping data supplied with the modkit release.
+
+Use the files supplied for the exact PAYDAY 3/modkit version you are targeting.
+
+[WARNING]
+====
+Do not publish private keys or other sensitive configuration in screenshots, documentation, repositories, or mod packages.
+====
+
+== Verify
+
+After restarting the editor, open the Content Browser and check that cooked PAYDAY 3 assets appear under their original `/Game/...` paths. Open a supported asset, such as a texture, to confirm that the editor can load it in read-only mode.
+
+*Check:* A supported texture should open without an asset-loading error. Seeing folders alone is not enough to confirm that loading works.
+
+If assets are missing or fail to load:
+
+. Open *Edit > Project Settings > Plugins > PAYDAY 3 Cooked Editor* and check the installation directory and AES key. Use the folder containing `PAYDAY3.exe` and remove any trailing slash.
+. Check that the current `AssetRegistry.bin` is directly in `<ModkitRoot>` and a current `.jmap` is in `<ModkitRoot>/Content/DynamicClasses/`.
+. Restart the editor and try opening a supported texture again.
+
+See xref:modkit:cooked-assets.adoc[Cooked Assets] for the full requirements and the limits on supported asset types.
+
+A correctly configured project should load the PAYDAY 3-specific editor tooling without requiring you to reconstruct the game project manually.
+
+Next: xref:editor-tour.adoc[Editor Tour].

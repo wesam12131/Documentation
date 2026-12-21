@@ -6,11 +6,38 @@ The setup order is: custom editor, FModel, Wwise SDK, then the modkit project. T
 
 == Required
 
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 * A legitimate installed copy of PAYDAY 3.
 * The custom PAYDAY 3 Unreal Engine {pd3-engine-version} editor build used by the modkit.
 * The PAYDAY 3 modkit project.
 * https://fmodel.app/[FModel] for browsing the installed game archives and extracting setup data.
 * An Audiokinetic account and the Audiokinetic Launcher so you can obtain the Wwise 2023.1.15 SDK files required by the modkit.
+
+--
+
+Linux::
++
+--
+* Wine (development branch) & Winetricks
+* A legitimate installed copy of PAYDAY 3. (Steam or Epic Games only)
+* Github CLI. (windows version)
+* The custom PAYDAY 3 Unreal Engine {pd3-engine-version} editor build used by the modkit.
+* Visual Studio 2022 Community.
+* Powershell. (linux version)
+* Git (windows version)
+* Rust.
+* The PAYDAY 3 modkit project.
+* https://fmodel.app/[FModel] for browsing the installed game archives and extracting setup data.
+* An Audiokinetic account and the Audiokinetic Launcher so you can obtain the Wwise 2023.1.15 SDK files required by the modkit.
+
+--
+=====
 
 == Development tools
 
@@ -23,4 +50,30 @@ You do not need to write C++ for the first-mod tutorial. The toolchain may still
 
 Launch PAYDAY 3 normally at least once and make sure the base game installation works.
 
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 Next: xref:install-editor.adoc[Install the Custom Editor]. FModel is configured immediately afterwards in xref:fmodel-setup.adoc[Set Up FModel], followed by xref:wwise-setup.adoc[Set Up Wwise].
+--
+
+Linux::
++
+--
+[IMPORTANT]
+====
+. "Immutable" Linux Distros, such as Bazzite or SteamOS, are not considered.
+
+. ARM64/AArch64 processors are not considered.
+
+. These instructions were written and tested with CachyOS, an Arch based Distro. Steps are provided for Ubuntu and Fedora, though have loose testing.
+
+. You *must* follow these steps from beginning to end, *do not* skip through pages/steps.
+
+. Nvidia GPU/Vulkan support is *experimental* and has not been tested thoroughly.
+====
+
+Next: xref:wine-setup.adoc[Set Up Wine]
+--
+=====

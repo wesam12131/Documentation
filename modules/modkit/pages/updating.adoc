@@ -6,11 +6,46 @@ This makes it easier to keep your local project current while keeping your own C
 
 == Updating the modkit repository
 
+
+
+:tabs-sync-option:
+
+[tabs,sync-group-id=platform]
+=====
+Windows::
++
+--
 If you cloned the modkit repository, pull the latest changes from the branch you are using.
 
 If you maintain your own fork, update your fork from the upstream modkit repository and then pull those changes into your local clone.
 
 Review incoming changes before overwriting any local project configuration or work.
+
+--
+
+Linux::
++
+--
+If you cloned the modkit repository, pull the latest changes from the branch you are using.
+
+If you maintain your own fork, update your fork from the upstream modkit repository and then pull those changes into your local clone.
+
+*Review incoming changes before overwriting any local project configuration or work.*
+
+Run these to pull from the repository where you cloned it from (requires windows version of git):
+
+[,sh]
+----
+cd ~/.wine/drive_c/PD3-Modkit
+----
+
+[,sh]
+----
+WINEDEBUG=fixme-all wine cmd /c git pull --ff-only origin main
+----
+
+--
+=====
 
 == User mods
 
@@ -51,7 +86,7 @@ This keeps the editor's view of the game's cooked assets aligned with the curren
 
 === 2. Generate a fresh JMAP
 
-Run `GenerateJMAP.bat` against a clean running PAYDAY 3 instance with no mods or UE4SS active.
+Run `GenerateJMAP.bat` or `Linux-GenerateJmap.sh` against a clean running PAYDAY 3 instance with no mods or UE4SS active.
 
 Make sure the resulting current JMAP is available in:
 

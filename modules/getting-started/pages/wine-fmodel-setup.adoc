@@ -1,0 +1,246 @@
+= Set Up FModel
+
+[WARNING]
+====
+FModel does not operate 100% with Wine.
+
+. Sometimes, FModel will refuse to open, regardless of what you change.
+
+. Some Wwise Events do not replay properly. Only way you can listen to them being to export the audio, and listen with your installed media player.
+
+. And potentially more undocumented issues.
+
+====
+
+:description: Configure FModel for PAYDAY 3 with the AES key and a current local mappings file.
+
+Use https://fmodel.app/[FModel] to browse PAYDAY 3's game archives, inspect assets, and export setup files such as `AssetRegistry.bin`.
+
+FModel needs two things to read PAYDAY 3 assets: the AES key to unlock the encrypted archives, and a compatible mappings file to read the data inside many assets.
+
+== Install FModel
+
+Download the current version of https://fmodel.app/[FModel].
+
+image::fmodelDownload-navigation.png[FModel website with the Download Now buttons highlighted, width=800]
+
+Open a new terminal.
+
+Extract the .zip with (replacing `<.zip FILE>` with the downloaded file):
+
+[,sh]
+----
+7z x <.zip FILE> -o$HOME/.wine/drive_c/Fmodel
+----
+
+You can add the .zip directory by dragging and dropping the file onto the terminal.
+
+== Create a Desktop Shortcut
+
+Open a new terminal, and enter (if you haven't before):
+
+[,sh]
+----
+mkdir -p $HOME/bin
+----
+
+Start with: 
+
+[,sh]
+----
+nano $HOME/bin/Fmodel.sh
+----
+
+Then paste this in:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec wine "C:\Fmodel\FModel.exe"
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x $HOME/bin/Fmodel.sh
+----
+
+To make a desktop file:
+
+[,sh]
+----
+nano "$HOME/Desktop/FModel.desktop"
+----
+
+And paste in:
+
+[,sh]
+----
+[Desktop Entry]
+Name=FModel
+Type=Application
+Exec=$HOME/bin/Fmodel.sh
+Icon=/usr/share/icons/PD3MIcons/FModel-icon.png
+StartupNotify=true
+Terminal=false
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+Then do:
+
+[,sh]
+----
+chmod +x "$HOME/Desktop/FModel.desktop"
+----
+
+== Setup FModel
+
+When FModel opens, select your PAYDAY 3 installation. If the game is not detected automatically, create an undetected game entry and point FModel at the game's archive directory, normally the `PAYDAY3/Content/Paks` directory inside the PAYDAY 3 installation.
+
+.If FModel does not open
+[%collapsible]
+====
+Change Fmodel.sh
+
+[,sh]
+----
+nano $HOME/bin/Fmodel.sh
+----
+
+To:
+
+[,sh]
+----
+#!/usr/bin/env bash
+exec env -u DOTNET_ROOT -u DOTNET_BUNDLE_EXTRACT_BASE_DIR wine "C:\Fmodel\FModel.exe"
+----
+
+Press `Ctrl` `X` on your keyboard to start exiting, `Y` to save, then `Enter` to finalize.
+
+'''
+====
+
+image::directories-navigation.png[FModel Directory menu with Selector highlighted, width=250]
+image::gameDirectory-navigation.png[FModel Directory Selector showing the PAYDAY 3 archive directory field, width=400]
+
+.If the dropdown menus are black/blank
+[%collapsible]
+====
+Enter:
+
+[,sh]
+----
+wine reg add 'HKCU\Software\Microsoft\Avalon.Graphics' /v DisableHWAcceleration /t REG_DWORD /d 1 /f
+----
+
+====
+
+[NOTE]
+====
+FModel's interface can change between releases, but the important settings are the game archive directory, AES key, Unreal Engine version, and local mapping file.
+====
+
+== Add the PAYDAY 3 AES key
+
+PAYDAY 3's game archives require the following AES key:
+
+[source,text]
+----
+0x27DFBADBB537388ACDE27A7C5F3EBC3721AF0AE0A7602D2D7F8A16548F37D394
+----
+
+In FModel:
+
+. Open *Directory > AES*.
+. Enter the PAYDAY 3 AES key shown above as the main encryption key.
+. Save or confirm the AES configuration.
+. Reload the PAYDAY 3 archives if FModel does not refresh them automatically.
+
+image::AES-navigation.png[FModel Directory menu with AES highlighted, width=250]
+image::AES-input.png[FModel AES Manager with the Main Static Key field highlighted and the key masked, width=400]
+
+Once the key is accepted, the encrypted game archives should become readable.
+
+== Get a mappings file
+
+Generate the Unreal mappings file, normally a `.usmap` file. It tells FModel how to read the data inside PAYDAY 3 assets.
+
+You can generate a `.usmap` within FModel locally.
+
+Open *Settings > General*
+
+Enable *Local Mapping File (drag & drop)*
+
+Then click *Generate Mapping*
+
+[IMPORTANT]
+====
+Mappings are version-sensitive. PAYDAY 3 updates can change reflected classes, structs, enums, and properties.
+
+After a game update, generate a new mappings file for the updated game version. An old mappings file may cause missing properties, incorrect data, or package parsing errors.
+====
+
+== Why the mappings file is required
+
+Without a compatible mappings file, FModel may list the archives but fail to read many assets. Inspected or exported data can also be incomplete.
+
+.How FModel reads unversioned properties
+[%collapsible]
+====
+Many PAYDAY 3 packages contain unversioned Unreal properties. The package data does not contain enough information by itself for a generic asset reader to reconstruct every property layout.
+
+The mappings file supplies the schema FModel needs for PAYDAY 3 classes, structs, enums, and their properties.
+
+This lets FModel deserialize the data: turn the stored package data into properties you can inspect. Errors about missing mappings or unversioned properties mean FModel cannot read that data correctly.
+
+This is why the mappings file is required for common workflows such as:
+
+* Inspecting Blueprint and data asset properties.
+* Reading reflected class and struct data.
+* Examining references inside many cooked packages.
+* Exporting or inspecting assets that depend on unversioned property layouts.
+* Locating and extracting files needed by the modkit setup workflow.
+====
+
+== Verify the setup
+
+After configuring the archive directory, AES key, and local mappings file:
+
+. Reload the PAYDAY 3 archives.
+. Browse into the game's packages.
+. Open a few Blueprint or data asset packages.
+. Confirm that FModel displays their properties without mapping-related errors.
+
+*Check:* You should be able to open a Blueprint or data asset and see its properties, rather than only a list of archive files.
+
+If FModel lists archives but cannot read asset properties, open *Settings > General*, enable *Local Mapping File*, and check that *Mapping File Path* points to a `.usmap` for your installed game version. Save the settings, reload the archives, and try the asset again.
+
+== FModel mappings, `AssetRegistry.bin`, and the modkit JMAP are different
+
+These three files serve different purposes in the PAYDAY 3 modding workflow:
+
+* The FModel `.usmap` file tells FModel how to read the data inside many cooked PAYDAY 3 assets.
+* `AssetRegistry.bin` is the game's asset catalogue. Extract it with FModel so you can grab it later, and place it in the *modkit root* so the editor can find and load cooked game assets.
+* The modkit JMAP contains game type information. `Linux-GenerateJmap.sh` extracts it from a *running PAYDAY 3 process*. Suzie uses it to make PAYDAY 3 classes available in the editor.
+
+[NOTE]
+====
+`Linux-GenerateJmap.sh` does not use `AssetRegistry.bin` to generate the JMAP. They are separate parts of the setup process.
+====
+
+The modkit project does not ship with the generated JMAP. This process of acquiring the JMAP and placing the `AssetRegistry.bin` within the project, will be explained again later when installing the modkit project.
+
+== FModel reference
+
+For additional information about FModel itself, see:
+
+* https://github.com/4sval/FModel/wiki/Getting-Started[FModel Getting Started]
+* https://github.com/4sval/FModel/wiki/Settings-Explanation[FModel Settings Explanation]
+
+'''
+
+Next: xref:getting-started:wine-install-editor.adoc[Install Custom Editor]
