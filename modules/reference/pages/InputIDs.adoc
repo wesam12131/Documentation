@@ -23,7 +23,8 @@ When dealing with multiple potential gameplay abilities,, you can utilize the ba
 ====
 [WARNING]
 =====
-Some Activation Sequences can change depending on user settings! (Hold to Aim, Hold to, Hold to
+Some Activation Sequences can change depending on User Settings (Hold to Aim, Hold to Target (Aim), Hold to Slide,Hold To Crouch)
+Both types of sequences are listed aswell if present (Hold off/Hold On)
 
 =====
 
@@ -50,7 +51,8 @@ GA_Traverse
 |2
 |GA_Slide
 |Needs to be sprinting to be activated
-|`PressInputID`
+|Hold To Slide On/Off: +
+ `PressInputID`
 
 
 
@@ -64,7 +66,8 @@ GA_Traverse
 |4
 |GA_Run_C
 |Sprint
-|`PressInputID` -> Sprint +
+|Hold To Run On/Off+
+`PressInputID` -> Sprint +
 `ReleaseInputID` -> Stop Sprinting`
 
 
@@ -89,7 +92,7 @@ GA_FireProjectile_C (M135 ARGES)
 |Fire weapon
 
 |Auto/Burst: +
-`PressInputID` -> Continous Firing
+`PressInputID` -> Continous Firing +
 `PressInputID +  ReleaseInputID` -> Fire Once
 
 Semi: +
@@ -139,6 +142,7 @@ GA_RequestOverkillWeaponSaw_C +
 |GA_ThrowItem
 |Throws Grenade when invoking PressInputID + ReleaseInputID on it
 | `PressInputID + ReleaseInputID` -> throw +
+{empty} +
 `PressInputID` -> pull throwable out (Primes grenades aswell)
 |15
 |GA_ThrowCarry +
