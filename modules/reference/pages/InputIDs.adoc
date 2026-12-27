@@ -37,7 +37,7 @@ Activation sequences are listed in the table below.
 == List of IDs
 
 
-[cols="~,~,~,~"]
+[cols="7,38,20,35"]
 |===
 | Input ID | Assosciated Gameplay Ability (s) | Notes | Activation Sequence
 
